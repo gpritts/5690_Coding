@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Button controls: motors and pneumatics | Bishop Chatard High School Robotics · 5690</title><meta name="description" content="Copy only the examples your robot needs. Keep your controls together in the driver loop."><link rel="stylesheet" href="assets/style.css"><script defer src="assets/search-index.js"></script><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><a class="brand" href="index.html"><span class="mark">5690</span><span class="brand-name">Bishop Chatard <span class="brand-line">High School Robotics</span></span></a><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><span class="top-label">VEX COMPETITION PROGRAM 5690</span></header><aside class="sidebar" id="sidebar"><label for="search">Find a topic</label><input id="search" type="search" placeholder="Search the guide…" autocomplete="off"><div id="results" aria-live="polite"></div><nav aria-label="Guide navigation"><p class="nav-group">Start here</p><a href="index.html">Overview</a><a href="setup.html">Set up your robot</a><p class="nav-group">Learn the template</p><a href="driver.html">Driver controls</a><a aria-current="page" href="devices.html">Button controls: motors and pneumatics</a><a href="autonomous.html">Write and select autonomous</a><p class="nav-group">Reference</p><a href="reference.html">Command reference</a><a href="tuning.html">Tune with P first</a><a href="troubleshooting.html">Troubleshooting</a><p class="nav-group">For coaches</p><a href="publish.html">Publish on GitHub Pages</a></nav><a class="download" href="downloads/VEX_Competition_Starter.zip" download>↓ Download C++ project</a></aside><div class="layout"><main id="main" tabindex="-1"><p class="eyebrow">Learn the template / BISHOP CHATARD · 5690</p><h1>Button controls: motors and pneumatics</h1><p class="lead">Copy only the examples your robot needs. Keep your controls together in the driver loop.</p><article><p>Add only the examples your robot needs. The starter program contains no mechanism demos or button-history variables.</p>
+<h2 id="where-to-put-the-code">Where to put the code</h2>
+<ol>
+<li>Add the device declaration to <code>include/robot-config.h</code>.</li>
+<li>Add its definition once in <code>src/robot-config.cpp</code>, using an unused port.</li>
+<li>Add button controls inside the existing <code>while</code> loop in <code>src/main.cpp → usercontrol()</code>, below <code>userDrive()</code> and above <code>wait(20, msec)</code>.</li>
+</ol>
+<p>Keep the existing loop and pause. Do not add a second driver loop.</p>
+<h2 id="motor-hold-a-button-to-run">Motor: hold a button to run</h2>
+<p>In <code>include/robot-config.h</code>:</p>
+<pre><code class="language-cpp">extern vex::motor Intake;
+</code></pre>
+<p>In <code>src/robot-config.cpp</code>:</p>
+<pre><code class="language-cpp">motor Intake(PORT7, ratio18_1, false);
+</code></pre>
+<p>Inside the driver loop in <code>src/main.cpp</code>:</p>
+<pre><code class="language-cpp">if (Controller1.ButtonR1.pressing()) {
+  Intake.spin(fwd, 100, pct);
+} else if (Controller1.ButtonR2.pressing()) {
+  Intake.spin(reverse, 100, pct);
+} else {
+  Intake.stop(coast);
+}
+</code></pre>
+<p><strong>Result:</strong> hold R1 to run forward; hold R2 to reverse; release both to stop. R1 takes priority if both are pressed. The number 100 is velocity percent for this mechanism, separate from autonomous drivetrain voltage control.</p>
+<p>Add this line inside <code>src/Functions.cpp → stopMechanisms()</code> so a disable or autonomous movement failure also stops the intake:</p>
+<pre><code class="language-cpp">Intake.stop(coast);
+</code></pre>
+<h2 id="motor-group-raise-and-lower-an-arm">Motor group: raise and lower an arm</h2>
+<p>In <code>include/robot-config.h</code>:</p>
+<pre><code class="language-cpp">extern vex::motor ArmLeft, ArmRight;
+extern vex::motor_group Arm;
+</code></pre>
+<p>In <code>src/robot-config.cpp</code>:</p>
+<pre><code class="language-cpp">motor ArmLeft(PORT8, ratio36_1, false);
+motor ArmRight(PORT9, ratio36_1, true);
+motor_group Arm(ArmLeft, ArmRight);
+</code></pre>
+<p>Inside the driver loop:</p>
+<pre><code class="language-cpp">if (Controller1.ButtonUp.pressing()) {
+  Arm.spin(fwd, 40, pct);
+} else if (Controller1.ButtonB.pressing()) {
+  Arm.spin(reverse, 40, pct);
+} else {
+  Arm.stop(hold);
+}
+</code></pre>
+<p><strong>Result:</strong> Up raises, B lowers, and release holds. Verify that both motors assist the same motion. Holding uses motor power; choose the stopping mode for your mechanism. Add <code>Arm.stop(hold);</code> inside <code>stopMechanisms()</code>.</p>
+<h2 id="pneumatic-one-button-for-each-position">Pneumatic: one button for each position</h2>
+<p>This example needs no toggle variables. A button sets the output, and the output keeps that state after release.</p>
+<p>In <code>include/robot-config.h</code>:</p>
+<pre><code class="language-cpp">extern vex::digital_out Clamp;
+</code></pre>
+<p>In <code>src/robot-config.cpp</code>:</p>
+<pre><code class="language-cpp">digital_out Clamp(Brain.ThreeWirePort.A);
+</code></pre>
+<p>Inside <code>vexcodeInit()</code> in that same file:</p>
+<pre><code class="language-cpp">Clamp.set(false);
+</code></pre>
+<p>Inside the driver loop:</p>
+<pre><code class="language-cpp">if (Controller1.ButtonL1.pressing()) {
+  Clamp.set(true);
+} else if (Controller1.ButtonL2.pressing()) {
+  Clamp.set(false);
+}
+</code></pre>
+<p><strong>Result:</strong> press L1 for one position and L2 for the other. No final <code>else</code> is needed: the output stays in its last state. L1 takes priority if both are pressed. HIGH/LOW (<code>true</code>/<code>false</code>) does not inherently mean open/closed; that depends on plumbing. Port A is a three-wire port, not Smart Port 1. Pneumatics keep their last output when disabled.</p>
+<h2 id="optional-one-button-toggles-the-pneumatic">Optional: one button toggles the pneumatic</h2>
+<p>Use this instead of the two-button block above. Keep the same device setup and startup output.</p>
+<p>Add this function in <code>src/main.cpp</code>, above <code>pre_auton()</code>:</p>
+<pre><code class="language-cpp">void toggleClamp() {
+  if (Competition.isEnabled() &amp;&amp; Competition.isDriverControl()) {
+    Clamp.set(!Clamp.value());
+  }
+}
+</code></pre>
+<p>Inside <code>pre_auton()</code>, after <code>vexcodeInit()</code>, register it once:</p>
+<pre><code class="language-cpp">Controller1.ButtonL1.pressed(toggleClamp);
+</code></pre>
+<p><strong>Result:</strong> each new L1 press flips the output. Holding L1 does not repeatedly toggle. <code>pressed(...)</code> runs a function on a press event; <code>!</code> flips the current output between true and false. The condition restricts the action to enabled driver control. The function reads the actual output, so an autonomous change does not require a separate state variable to be synchronized.</p>
+<p>Do not register the callback inside the driver loop, and do not use both pneumatic examples together.</p>
+<h2 id="use-the-same-devices-in-autonomous">Use the same devices in autonomous</h2>
+<p>In a routine in <code>src/Autons.cpp</code>:</p>
+<pre><code class="language-cpp">autonSpin(Intake, 80.0);
+autonSet(Clamp, true);
+moveLinear(12.0, 30.0, 4000);
+autonStop(Intake);
+</code></pre>
+<p>The motor starts and the pneumatic changes before the move. New autonomous helper actions are skipped after a failed move; motor stop commands still run. Put each added motor&#39;s stop command in <code>stopMechanisms()</code> so already-running mechanisms stop on failure. For an arm group, call <code>autonSpin</code> or <code>autonStop</code> on each named motor individually; those helpers take a single motor.</p>
+</article><nav class="neighbors" aria-label="Page navigation"><a href="driver.html"><small>← PREVIOUS</small>Driver controls</a><a href="autonomous.html"><small>NEXT →</small>Write and select autonomous</a></nav><footer>Bishop Chatard High School Robotics · VEX Program 5690<br>Blue &amp; White · <a href="https://www.bishopchatard.org/">Bishop Chatard High School</a><br>Robot-specific setup and tuning required.</footer></main><aside class="toc" aria-label="On this page"><strong>ON THIS PAGE</strong><a href="#where-to-put-the-code">Where to put the code</a><a href="#motor-hold-a-button-to-run">Motor: hold a button to run</a><a href="#motor-group-raise-and-lower-an-arm">Motor group: raise and lower an arm</a><a href="#pneumatic-one-button-for-each-position">Pneumatic: one button for each position</a><a href="#optional-one-button-toggles-the-pneumatic">Optional: one button toggles the pneumatic</a><a href="#use-the-same-devices-in-autonomous">Use the same devices in autonomous</a></aside></div></body></html>
