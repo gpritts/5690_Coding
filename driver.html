@@ -1,73 +1,60 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Driver controls | Bishop Chatard High School Robotics · 5690</title><meta name="description" content="Two-stick arcade, independent caps, and an optional reversed front."><link rel="stylesheet" href="assets/style.css"><script defer src="assets/search-index.js"></script><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><a class="brand" href="index.html"><span class="mark">5690</span><span class="brand-name">Bishop Chatard <span class="brand-line">High School Robotics</span></span></a><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><span class="top-label">VEX COMPETITION PROGRAM 5690</span></header><aside class="sidebar" id="sidebar"><label for="search">Find a topic</label><input id="search" type="search" placeholder="Search the guide…" autocomplete="off"><div id="results" aria-live="polite"></div><nav aria-label="Guide navigation"><p class="nav-group">Start here</p><a href="index.html">Overview</a><a href="setup.html">Set up your robot</a><p class="nav-group">Learn the template</p><a aria-current="page" href="driver.html">Driver controls</a><a href="devices.html">Button controls: motors and pneumatics</a><a href="autonomous.html">Write and select autonomous</a><p class="nav-group">Reference</p><a href="reference.html">Command reference</a><a href="tuning.html">Tune with P first</a><a href="troubleshooting.html">Troubleshooting</a><p class="nav-group">For coaches</p><a href="publish.html">Publish on GitHub Pages</a></nav><a class="download" href="downloads/VEX_Beginner_Starter.zip" download>↓ Download C++ project</a></aside><div class="layout"><main id="main" tabindex="-1"><p class="eyebrow">Learn the template / BISHOP CHATARD · 5690</p><h1>Driver controls</h1><p class="lead">Two-stick arcade, independent caps, and an optional reversed front.</p><article>
-<h2 id="default-mapping">Default mapping</h2><div class="table-wrap"><table><thead><tr><th scope="col">Control</th><th scope="col">Action</th></tr></thead><tbody><tr><td>Left stick vertical / Axis3</td><td>Forward and backward</td></tr><tr><td>Right stick horizontal / Axis1</td><td>Clockwise and counterclockwise turning</td></tr><tr><td>Left / Right buttons, while disabled</td><td>Previous / next autonomous routine</td></tr><tr><td>Brain screen tap, while disabled</td><td>Next autonomous routine</td></tr></tbody></table></div>
-<h2 id="scale-the-driver-s-speed">Scale the driver’s speed</h2><p class="file">EDIT <code>src/robot-config.cpp</code></p><pre><code>constexpr double DRIVER_LINEAR_MAX_PCT = 80.0;
-constexpr double DRIVER_TURN_MAX_PCT = 50.0;
-constexpr int JOYSTICK_DEADBAND = 5;</code></pre><p>Full forward stick requests the linear cap. Halfway through the usable stick range requests half that cap. Turning is scaled independently. The deadband ignores small inputs near the joystick center.</p><p>When combined forward and turning requests exceed a motor’s limit, both side requests are reduced together to preserve the requested curve. Driver control sends RPM commands; autonomous sends direct voltage.</p>
-<h2 id="enable-reverse-driving">Enable reverse driving</h2><p class="file">EDIT <code>src/robot-config.cpp → beginner section</code></p><pre><code>constexpr bool ENABLE_REVERSE_DRIVING = true;</code></pre><p>Reverse driving is off by default. Set this option to true to enable it. Each new Down-button press swaps the driver's front. Right-stick turning still requests clockwise rotation. Another press restores the normal front. Controller text and rumble indicate the change.</p><p>The front resets at the start of each driver period. Autonomous direction is unaffected.</p>
-<h2 id="where-mechanism-controls-go">Where mechanism controls go</h2><p>Add your button controls directly inside the existing loop in <code>src/main.cpp → usercontrol()</code>, below <code>userDrive()</code> and above the 20 ms pause. See <a href="devices.html">Motors and pneumatics</a> for the supplied examples.</p><h2 id="add-your-own-functions">Add your own functions</h2><p>Use the matching <strong>YOUR CUSTOM FUNCTIONS</strong> sections. Put the declaration in <code>include/user-functions.h</code>:</p><pre><code>void driveOneFoot();</code></pre><p>Put the body in <code>src/user-functions.cpp</code>. For example, this custom autonomous helper drives forward one foot:</p><pre><code>void driveOneFoot() {
-  moveLinear(12.0, 35.0, 4000);
-}</code></pre><p>Call <code>driveOneFoot();</code> from an autonomous routine. Keep mechanism stops inside <code>stopMechanisms()</code>; leave the marked back-end sections unchanged.</p><h2 id="match-order-in-main-cpp">Match order in main.cpp</h2><p>The file follows the order students see during a match:</p><div class="table-wrap"><table><thead><tr><th scope="col">Section</th><th scope="col">When it runs / where to edit</th></tr></thead><tbody><tr><td>1. pre_auton()</td><td>Runs once when the program starts. Initializes devices and calibrates the inertial sensor; keep the robot still. Hardware and startup settings belong in robot-config.cpp.</td></tr><tr><td>2. autonomous()</td><td>Calls the selected routine when competition control enables autonomous. Write routine steps in autons.cpp.</td></tr><tr><td>3. usercontrol()</td><td>Runs joysticks and buttons during driver control. Add mechanism controls inside its loop.</td></tr><tr><td>Back-end: main()</td><td>Starts the program, registers competition callbacks and watches the selector. No student edits needed.</td></tr></tbody></table></div><p>The function order helps you read the program. Competition control determines when autonomous and driver control run; they do not run just because their definitions appear next in the file.</p><pre><code>// Match order: pre-auton, autonomous, then driver control.
-// Hardware setup: robot-config.cpp. Autonomous routines: autons.cpp.
-#include &quot;support.h&quot;
-#include &quot;autons.h&quot;
-#include &quot;user-functions.h&quot;
-using namespace vex;
-
-// ============================================================================
-// 1. PRE-AUTON -- STARTUP AND CALIBRATION
-// ============================================================================
-// Runs once when the program starts. Keep the robot still during calibration.
-void pre_auton() {
-  vexcodeInit();
-  initDriveMotors();
-  Brain.Screen.clearScreen();
-  Brain.Screen.print(&quot;Calibrating: keep robot still...&quot;);
-  calibrateInertial();
-  Brain.Screen.clearScreen();
-  Paint_Screen();
-  Brain.Screen.setCursor(3, 1);
-  Brain.Screen.print(driveReady() ? &quot;Ready: select auton while disabled&quot;
-                                : &quot;Check motors/inertial; restart to calibrate&quot;);
-}
-
-// ============================================================================
-// 2. AUTONOMOUS -- RUN THE SELECTED ROUTINE
-// ============================================================================
-// Write your routine steps in autons.cpp. Keep this selector call.
-void autonomous() {
-  auton_runner();
-}
-
-// ============================================================================
-// 3. DRIVER CONTROL -- JOYSTICKS AND BUTTONS
-// ============================================================================
-void usercontrol() {
-  resetDriverDirection();
-  moveStop(coast);
-  while (Competition.isEnabled() &amp;&amp; Competition.isDriverControl()) {
-    userDrive();  // Left stick: forward/back. Right stick: turn.
-
-    // Add mechanism button controls here. See EXAMPLES.md.
-
-    wait(20, msec);  // Keep this pause.
-  }
-  moveStop(coast);
-  stopMechanisms();
-}
-
-// ============================================================================
-// BACK-END -- NO EDITS BELOW THIS LINE
-// ============================================================================
-int main() {
-  pre_auton();
-  Competition.autonomous(autonomous);
-  Competition.drivercontrol(usercontrol);
-  bool wasEnabled = Competition.isEnabled();
-  while (true) {
-    const bool enabled = Competition.isEnabled();
-    if (wasEnabled &amp;&amp; !enabled) { moveStop(coast); stopMechanisms(); }
-    wasEnabled = enabled;
-    updateAutonSelector();
-    wait(20, msec);
-  }
-}</code></pre></article><nav class="neighbors" aria-label="Page navigation"><a href="setup.html"><small>← PREVIOUS</small>Set up your robot</a><a href="devices.html"><small>NEXT →</small>Button controls: motors and pneumatics</a></nav><footer>Bishop Chatard High School Robotics · VEX Program 5690<br>Blue &amp; White · <a href="https://www.bishopchatard.org/">Bishop Chatard High School</a><br>Robot-specific setup and tuning required.</footer></main><aside class="toc" aria-label="On this page"><strong>ON THIS PAGE</strong><a href="#default-mapping">Default mapping</a><a href="#scale-the-driver-s-speed">Scale the driver’s speed</a><a href="#enable-reverse-driving">Enable reverse driving</a><a href="#where-mechanism-controls-go">Where mechanism controls go</a><a href="#add-your-own-functions">Add your own functions</a><a href="#match-order-in-main-cpp">Match order in main.cpp</a></aside></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose joystick axes, driving limits, and an optional reverse toggle.">
+  <meta name="theme-color" content="#303fba">
+  <title>Driver control · 5690 Robotics</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/search-index.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="5690 Robotics home">
+      <span class="logo-frame"><img class="team-logo" src="https://drive.google.com/thumbnail?id=1MDlGYP0TRBj07zUmhPOaZxSaanwkFkgt&amp;sz=w400" alt="Trobotics team logo" width="76" height="64" referrerpolicy="no-referrer"><span class="logo-fallback" hidden>5690</span></span>
+      <span><strong>Trobotics <span class="brand-number">5690</span></strong><small>Bishop Chatard High School</small></span>
+    </a>
+    <div class="header-actions"><a class="release-link" href="releases.html">Version 2026.12.30</a><a class="button primary header-download" href="downloads/VEX_Beginner_Starter_2026.12.30.zip" download>Download starter <span aria-hidden="true">↓</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="navigation">
+      <div class="search"><label for="search-input">Search the guide <kbd>/</kbd></label><input id="search-input" type="search" placeholder="Try “stops short”" autocomplete="off" aria-controls="search-results"><p id="search-status" class="sr-only" role="status"></p><ul id="search-results" hidden></ul></div>
+      <nav aria-label="Guide"><p class="nav-group">Get started</p><ul><li><a href="index.html">Start here</a></li><li><a href="setup.html">Setup</a></li></ul><p class="nav-group">Learn</p><ul><li><a href="driver.html" aria-current="page">Driver control</a></li><li><a href="devices.html">Mechanisms</a></li><li><a href="autonomous.html">Autonomous</a></li><li><a href="tuning.html">Tuning</a></li></ul><p class="nav-group">Look it up</p><ul><li><a href="reference.html">Command reference</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="releases.html">Versions &amp; updates</a></li></ul><p class="nav-group">For coaches</p><ul><li><a href="publish.html">Maintain this guide</a></li></ul></nav>
+      <div class="sidebar-note"><strong>Built for your first robot.</strong><p>Simple C++.<br>One step at a time.</p></div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="page-meta"><span>Learn</span><span>December 30, 2026</span></div>
+      <h1>Driver control</h1><p class="lede">Choose joystick axes, driving limits, and an optional reverse toggle.</p>
+      <div class="page-tools"><button class="print-button" type="button">Print lesson</button><a href="releases.html#verification">Hardware testing pending</a></div>
+      <article><div class="lesson-goal"><strong>What you’ll do</strong><p>Choose comfortable driving controls.</p><strong>Files to edit</strong><p><code>src/robot-config.cpp</code> for settings; <code>src/main.cpp</code> for mechanism buttons.</p></div>
+<h2 id="joysticks">Choose the joystick axes</h2>
+<p>The defaults are left-stick forward/back and right-stick turning. Keep <code>const</code> and <code>&amp;</code> in these definitions.</p>
+<div class="code-block" data-file="src/robot-config.cpp · existing settings"><div class="code-header"><span>src/robot-config.cpp · existing settings</span></div><pre><code class="language-cpp">const controller::axis&amp; DRIVER_LINEAR_AXIS = Controller1.Axis3;
+const controller::axis&amp; DRIVER_TURN_AXIS = Controller1.Axis1;</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Axis</th><th>Stick movement</th></tr></thead><tbody><tr><td>Axis1</td><td>Right stick, left/right</td></tr><tr><td>Axis2</td><td>Right stick, up/down</td></tr><tr><td>Axis3</td><td>Left stick, up/down</td></tr><tr><td>Axis4</td><td>Left stick, left/right</td></tr></tbody></table></div>
+<h2 id="limits">Set independent driving limits</h2>
+<div class="code-block" data-file="src/robot-config.cpp · existing settings"><div class="code-header"><span>src/robot-config.cpp · existing settings</span></div><pre><code class="language-cpp">constexpr double DRIVER_LINEAR_MAX_PCT = 80.0;
+constexpr double DRIVER_TURN_MAX_PCT = 50.0;</code></pre></div>
+<p>Full stick reaches the selected limit. Smaller movements scale proportionally after the deadband. Lowering the turning limit makes steering gentler without lowering the forward limit. These driver settings do not replace autonomous command voltage caps.</p>
+<h2 id="reverse">Optional reverse driving</h2>
+<p>Disabled by default. If enabled, one press toggles the driving direction once. Select an unused button beside the enable setting.</p>
+<div class="code-block" data-file="src/robot-config.cpp · existing settings"><div class="code-header"><span>src/robot-config.cpp · existing settings</span></div><pre><code class="language-cpp">constexpr bool ENABLE_REVERSE_DRIVING = false;
+const controller::button&amp; REVERSE_DRIVE_BUTTON = Controller1.ButtonDown;</code></pre></div>
+<h2 id="loop">Keep the driver loop responsive</h2>
+<p>The template calls <code>drivetrain.driverControl();</code> every loop. Put mechanism button checks below it and keep the existing <code>wait(20, msec);</code>.</p>
+<p>Do not put long waits or sensor-waiting loops in driver control: the joysticks cannot update while that code is blocked. Use a small function that checks once and returns.</p>
+<h2 id="check">What should happen</h2>
+<ul class="checklist"><li>The robot stops when the joysticks return to center.</li><li>Half-stick inputs feel gentler than full-stick inputs.</li><li>Reversal toggles once per press, if enabled.</li><li>Mechanism controls keep responding while you drive.</li></ul>
+<p><a href="devices.html">Next: add motor and pneumatic buttons.</a></p>
+</article>
+      <nav class="page-navigation" aria-label="Previous and next lesson"><a href="setup.html"><small>Previous</small>Setup</a><a href="devices.html"><small>Next</small>Mechanisms</a></nav>
+    </main>
+    <aside class="toc" aria-label="On this page"><strong>On this page</strong><nav><ul><li><a href="#joysticks">Choose the joystick axes</a></li><li><a href="#limits">Set independent driving limits</a></li><li><a href="#reverse">Optional reverse driving</a></li><li><a href="#loop">Keep the driver loop responsive</a></li><li><a href="#check">What should happen</a></li></ul></nav></aside>
+  </div>
+  <footer><span>Bishop Chatard Robotics · 5690</span><span>Blue & white. Built to learn.</span><a href="https://www.bishopchatard.org/">School website</a><a href="publish.html">For coaches</a></footer>
+  <div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>
