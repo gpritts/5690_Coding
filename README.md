@@ -32,8 +32,7 @@ python3 tools/build.py
 python3 tools/check.py _site
 ```
 
-Output goes to `_site/`. Open `_site/index.html` for an offline preview (the remote
-logo needs internet access). For a web preview: `python3 -m http.server 8000 --directory _site`.
+Output goes to `_site/`. Open `_site/index.html` for an offline preview (the team logo is bundled locally). For a web preview: `python3 -m http.server 8000 --directory _site`.
 To refresh the included HTML for root/branch hosting:
 
 ```sh
@@ -60,16 +59,11 @@ See PUBLISH.md. The included GitHub Actions workflow builds/checks and deploys w
 committing generated files back to main. Use Pages source **GitHub Actions** for that
 workflow. Branch/root deployment remains possible using the generated root pages.
 
-## Logo availability
+## Team logo
 
-The user supplied the original at:
-https://drive.google.com/file/d/1MDlGYP0TRBj07zUmhPOaZxSaanwkFkgt/view
-
-The image was visually reviewed earlier, but its original bytes could not be downloaded
-for this package. `site.json` uses a Drive thumbnail URL provisionally. Availability of
-that thumbnail has not been verified; failure shows a simple 5690 text badge, not a
-replacement logo. For reliable hosting, save the original as `assets/team-logo.jpg`,
-change `logo` in `site.json` to that path, and rebuild. Do not trace or redraw the logo.
+The supplied team logo is stored at `assets/team-logo.jpg` and referenced by
+`site.json`. Replace that image or change the config path to update branding once
+for every page. Keep the original proportions and white background.
 
 ## Release status
 
