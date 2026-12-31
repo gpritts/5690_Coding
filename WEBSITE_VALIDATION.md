@@ -43,30 +43,22 @@ Reproduce normal checks:
 
 Node is optional for the extra JavaScript syntax check; the site build uses Python only.
 
-## Not verified / not completed
+## Repository and browser verification
 
-- No GitHub upload, commit, settings change, workflow run, or live deployment occurred.
-  Automatic approval review denied GitHub browser access because the workspace was
-  out of credits. This was not a determination that the update was unsafe.
-- The original team-logo image could not be downloaded locally. Its supplied Drive
-  image was visually reviewed in an earlier turn. The package currently references a
-  Drive thumbnail URL, which has NOT been verified to load publicly. A failed load
-  falls back to a 5690 text badge. Use a local copy for dependable/offline display.
-- Desktop/mobile rendering, keyboard interaction, search interaction, clipboard behavior,
-  print output, and visual accessibility have NOT been tested in a running browser.
-  The local Chromium launcher was present but its executable was missing. Do not
-  describe syntax/static checks as browser tests.
-- GitHub Actions configuration has been prepared but not executed. The previously
-  inspected Pages source was main/root; the automatic source-build option requires
-  switching that setting to GitHub Actions. PUBLISH.md also describes manual hosting.
-- No actual VEX SDK compilation or physical robot testing occurred in this refresh.
-  The separate validation kit records the original 107 local test-double assertions.
-  Those remain simulation/test-double evidence, not an accuracy guarantee.
+The team logo has been saved in the repository as `assets/team-logo.jpg` and visually
+checked in GitHub. The source builder uses that local image. The upload branch contains
+all lesson sources, shared layout, assets, build tools, and versioned packages.
 
-## Before finishing publication
+GitHub Actions builds and checks pull requests. Only a successful main build can deploy.
+See the repository Actions runs for the exact checked commit and deployment result.
+Live-browser checks are recorded after publication.
 
-1. Restore GitHub access and inspect the current repository for changes since review.
-2. Save the original team image to assets/team-logo.jpg; update site.json and rebuild.
-3. Preview and exercise desktop/mobile, keyboard, copy, search, expanded sections, print.
-4. Upload/commit the complete source and packages using the selected hosting mode.
-5. Confirm the deployed version and download the current starter from the live site.
+## Verification limits
+
+No actual VEX SDK compilation or physical robot testing occurred in this website
+refresh. The separate validation kit records the original 107 local test-double
+assertions. These are not an accuracy guarantee.
+
+The original local Chromium executable was unavailable, so local checks above were
+static/build checks. Browser interaction, mobile layout, and live downloads require
+testing on the deployed website; they are not implied by the build results.
