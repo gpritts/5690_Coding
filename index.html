@@ -1,14 +1,56 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bishop Chatard High School Robotics | Bishop Chatard High School Robotics · 5690</title><meta name="description" content="VEX Competition Program 5690. Configure your robot, learn C++, and build your first autonomous routine."><link rel="stylesheet" href="assets/style.css"><script defer src="assets/search-index.js"></script><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><a class="brand" href="index.html"><span class="mark">5690</span><span class="brand-name">Bishop Chatard <span class="brand-line">High School Robotics</span></span></a><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><span class="top-label">VEX COMPETITION PROGRAM 5690</span></header><aside class="sidebar" id="sidebar"><label for="search">Find a topic</label><input id="search" type="search" placeholder="Search the guide…" autocomplete="off"><div id="results" aria-live="polite"></div><nav aria-label="Guide navigation"><p class="nav-group">Start here</p><a aria-current="page" href="index.html">Overview</a><a href="setup.html">Set up your robot</a><p class="nav-group">Learn the template</p><a href="driver.html">Driver controls</a><a href="devices.html">Button controls: motors and pneumatics</a><a href="autonomous.html">Write and select autonomous</a><p class="nav-group">Reference</p><a href="reference.html">Command reference</a><a href="tuning.html">Tune with P first</a><a href="troubleshooting.html">Troubleshooting</a><p class="nav-group">For coaches</p><a href="publish.html">Publish on GitHub Pages</a></nav><a class="download" href="downloads/VEX_Beginner_Starter.zip" download>↓ Download C++ project</a></aside><div class="layout"><main id="main" tabindex="-1"><p class="eyebrow">Start here / BISHOP CHATARD · 5690</p><h1>Bishop Chatard High School Robotics</h1><p class="lead">VEX Competition Program 5690. Configure your robot, learn C++, and build your first autonomous routine.</p><article>
-<div class="actions"><a class="button" href="setup.html">Set up your robot <span aria-hidden="true">→</span></a><a class="button secondary" href="downloads/VEX_Beginner_Starter.zip" download>Download C++ project</a></div>
-<div class="facts"><span>Program 5690</span><span>VEX V5</span><span>C++ · VS Code</span><span>Direct-voltage autonomous PID</span></div>
-<h2 id="your-first-three-commands">Your first three commands</h2><pre><code>void ExampleRoutine() {
-  moveLinear(24.0, 35.0, 6000);   // Forward 24 inches
-  moveRotate(90.0, 25.0, 4000);   // Right 90 degrees
-  moveLinear(-12.0, 30.0, 3000);  // Backward 12 inches
-}</code></pre><p>Each move has three required inputs: <strong>distance or angle</strong>, <strong>maximum voltage percentage</strong>, and <strong>timeout in milliseconds</strong>. Each command waits for its move to finish.</p>
-<h2 id="a-short-path-from-setup-to-testing">A short path from setup to testing</h2><div class="cards">
-<a href="setup.html"><small>01 / CONFIGURE</small><h3>Match your hardware</h3><p>Ports, motor direction, wheels and gearing.</p></a>
-<a href="driver.html"><small>02 / DRIVE</small><h3>Set driver controls</h3><p>Arcade drive, speed caps and optional reversal.</p></a>
-<a href="autonomous.html"><small>03 / PROGRAM</small><h3>Write a routine</h3><p>Combine moves and add your routine to the selector.</p></a>
-<a href="tuning.html"><small>04 / TEST</small><h3>Start with P</h3><p>Test distance and turning separately, then tune.</p></a></div>
-<h2 id="what-this-template-includes">What this template includes</h2><div class="table-wrap"><table><thead><tr><th scope="col">Feature</th><th scope="col">Starting configuration</th></tr></thead><tbody><tr><td>Drivetrain</td><td>Two 11W green-cartridge motors per side; optional extra 11W or 5.5W motors</td></tr><tr><td>Steering</td><td>Left stick forward/backward; right stick turning</td></tr><tr><td>Autonomous</td><td>Motor encoders for distance; inertial sensor for turns and heading correction</td></tr><tr><td>Selector</td><td>Controller Left/Right or Brain tap while disabled; starts at NONE</td></tr><tr><td>Documentation examples</td><td>Button-controlled motors and pneumatic outputs</td></tr></tbody></table></div><aside class="note"><strong>Build status</strong><p>Local checks use a VEX API test double to check C++ syntax, simulated movement, the selector and driver controls. Build this revision in the VEX extension; the actual SDK and robot have not been tested here. Physical robot tuning and behavior still need testing.</p></aside><h2 id="use-this-guide">Use this guide</h2><p>Follow the pages in order for your first setup. Use <a href="reference.html">Command reference</a> when you need a quick reminder. All pages and assets work locally, so you can also open <code>index.html</code> without internet access.</p></article><nav class="neighbors" aria-label="Page navigation"><a href="setup.html"><small>NEXT →</small>Set up your robot</a></nav><footer>Bishop Chatard High School Robotics · VEX Program 5690<br>Blue &amp; White · <a href="https://www.bishopchatard.org/">Bishop Chatard High School</a><br>Robot-specific setup and tuning required.</footer></main><aside class="toc" aria-label="On this page"><strong>ON THIS PAGE</strong><a href="#your-first-three-commands">Your first three commands</a><a href="#a-short-path-from-setup-to-testing">A short path from setup to testing</a><a href="#what-this-template-includes">What this template includes</a><a href="#use-this-guide">Use this guide</a></aside></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download the current starter and build your first autonomous routine.">
+  <meta name="theme-color" content="#303fba">
+  <title>Start here · 5690 Robotics</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/search-index.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="5690 Robotics home">
+      <span class="logo-frame"><img class="team-logo" src="https://drive.google.com/thumbnail?id=1MDlGYP0TRBj07zUmhPOaZxSaanwkFkgt&amp;sz=w400" alt="Trobotics team logo" width="76" height="64" referrerpolicy="no-referrer"><span class="logo-fallback" hidden>5690</span></span>
+      <span><strong>Trobotics <span class="brand-number">5690</span></strong><small>Bishop Chatard High School</small></span>
+    </a>
+    <div class="header-actions"><a class="release-link" href="releases.html">Version 2026.12.30</a><a class="button primary header-download" href="downloads/VEX_Beginner_Starter_2026.12.30.zip" download>Download starter <span aria-hidden="true">↓</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="navigation">
+      <div class="search"><label for="search-input">Search the guide <kbd>/</kbd></label><input id="search-input" type="search" placeholder="Try “stops short”" autocomplete="off" aria-controls="search-results"><p id="search-status" class="sr-only" role="status"></p><ul id="search-results" hidden></ul></div>
+      <nav aria-label="Guide"><p class="nav-group">Get started</p><ul><li><a href="index.html" aria-current="page">Start here</a></li><li><a href="setup.html">Setup</a></li></ul><p class="nav-group">Learn</p><ul><li><a href="driver.html">Driver control</a></li><li><a href="devices.html">Mechanisms</a></li><li><a href="autonomous.html">Autonomous</a></li><li><a href="tuning.html">Tuning</a></li></ul><p class="nav-group">Look it up</p><ul><li><a href="reference.html">Command reference</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="releases.html">Versions &amp; updates</a></li></ul><p class="nav-group">For coaches</p><ul><li><a href="publish.html">Maintain this guide</a></li></ul></nav>
+      <div class="sidebar-note"><strong>Built for your first robot.</strong><p>Simple C++.<br>One step at a time.</p></div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="page-meta"><span>Get started</span><span>December 30, 2026</span></div>
+      <h1>5690 Robotics Coding Guide</h1><p class="lede">Download the current starter and build your first autonomous routine.</p>
+      <div class="page-tools"><button class="print-button" type="button">Print lesson</button><a href="releases.html#verification">Hardware testing pending</a></div>
+      <article><!-- Edit this lesson here. Navigation, dates, and downloads come from site.json. -->
+<div class="hero-actions"><a class="button primary" href="setup.html">Start here <span aria-hidden="true">→</span></a><a class="button" href="downloads/VEX_Beginner_Starter_2026.12.30.zip" download>Download starter project</a></div>
+<p class="release-note">C++ for VEX V5 · Version 2026.12.30 · <a href="releases.html">What changed?</a></p>
+<h2 id="first-steps">From setup to your first routine</h2>
+<div class="cards"><a class="card" href="setup.html"><span class="step">01</span><h3>Configure</h3><p>Match your motors, wheels, and gearing.</p></a><a class="card" href="driver.html"><span class="step">02</span><h3>Drive</h3><p>Check directions and choose your controls.</p></a><a class="card" href="autonomous.html"><span class="step">03</span><h3>Program</h3><p>Add moves and select your routine.</p></a><a class="card" href="tuning.html"><span class="step">04</span><h3>Tune & test</h3><p>Improve stopping and check the full 15 seconds.</p></a></div>
+<h2 id="first-commands">Your first three commands</h2>
+<p>Place these lines inside a routine in <code>src/autons.cpp</code>.</p>
+<div class="code-block" data-file="src/autons.cpp · insert inside a routine"><div class="code-header"><span>src/autons.cpp · insert inside a routine</span></div><pre><code class="language-cpp">drivetrain.moveLinear(12.0, 50.0, 4000);  // Forward 12 inches.
+drivetrain.moveRotate(90.0, 25.0, 4000);  // Right 90 degrees.
+drivetrain.moveLinear(-12.0, 50.0, 4000); // Backward 12 inches.</code></pre></div>
+<p>Every move needs three values: <strong>distance or angle, voltage cap, timeout</strong>. Each line waits for its move to finish, then the next line runs—even if the move times out.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul><li>A V5 robot and the VEX extension for VS Code.</li><li>Your actual motor ports, directions, wheel diameter, and gearing.</li><li>A calibrated inertial sensor for turns. Straight encoder moves work without it.</li></ul>
+<aside class="callout"><strong>New to this version?</strong><p>Driving now uses <code>drivetrain.moveLinear(...)</code> and <code>drivetrain.moveRotate(...)</code>. Mechanisms use ordinary VEX motors. <a href="releases.html#updating">Follow the update checklist.</a></p></aside>
+<h2 id="testing-status">Know what has been tested</h2>
+<p>The control code passed 107 local test-double assertions. Actual VEX SDK builds and physical robot verification remain pending for this release. The supplied gains are starting values, not a promise of accuracy. <a href="releases.html#verification">Read the testing details.</a></p>
+</article>
+      <nav class="page-navigation" aria-label="Previous and next lesson"><a href="setup.html"><small>Next</small>Setup</a></nav>
+    </main>
+    <aside class="toc" aria-label="On this page"><strong>On this page</strong><nav><ul><li><a href="#first-steps">From setup to your first routine</a></li><li><a href="#first-commands">Your first three commands</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#testing-status">Know what has been tested</a></li></ul></nav></aside>
+  </div>
+  <footer><span>Bishop Chatard Robotics · 5690</span><span>Blue & white. Built to learn.</span><a href="https://www.bishopchatard.org/">School website</a><a href="publish.html">For coaches</a></footer>
+  <div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

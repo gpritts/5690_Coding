@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download the matching package and migrate your existing robot project.">
+  <meta name="theme-color" content="#303fba">
+  <title>Versions &amp; updates · 5690 Robotics</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/search-index.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="5690 Robotics home">
+      <span class="logo-frame"><img class="team-logo" src="https://drive.google.com/thumbnail?id=1MDlGYP0TRBj07zUmhPOaZxSaanwkFkgt&amp;sz=w400" alt="Trobotics team logo" width="76" height="64" referrerpolicy="no-referrer"><span class="logo-fallback" hidden>5690</span></span>
+      <span><strong>Trobotics <span class="brand-number">5690</span></strong><small>Bishop Chatard High School</small></span>
+    </a>
+    <div class="header-actions"><a class="release-link" href="releases.html">Version 2026.12.30</a><a class="button primary header-download" href="downloads/VEX_Beginner_Starter_2026.12.30.zip" download>Download starter <span aria-hidden="true">↓</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="navigation">
+      <div class="search"><label for="search-input">Search the guide <kbd>/</kbd></label><input id="search-input" type="search" placeholder="Try “stops short”" autocomplete="off" aria-controls="search-results"><p id="search-status" class="sr-only" role="status"></p><ul id="search-results" hidden></ul></div>
+      <nav aria-label="Guide"><p class="nav-group">Get started</p><ul><li><a href="index.html">Start here</a></li><li><a href="setup.html">Setup</a></li></ul><p class="nav-group">Learn</p><ul><li><a href="driver.html">Driver control</a></li><li><a href="devices.html">Mechanisms</a></li><li><a href="autonomous.html">Autonomous</a></li><li><a href="tuning.html">Tuning</a></li></ul><p class="nav-group">Look it up</p><ul><li><a href="reference.html">Command reference</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="releases.html" aria-current="page">Versions &amp; updates</a></li></ul><p class="nav-group">For coaches</p><ul><li><a href="publish.html">Maintain this guide</a></li></ul></nav>
+      <div class="sidebar-note"><strong>Built for your first robot.</strong><p>Simple C++.<br>One step at a time.</p></div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="page-meta"><span>Look it up</span><span>December 30, 2026</span></div>
+      <h1>Versions &amp; updates</h1><p class="lede">Download the matching package and migrate your existing robot project.</p>
+      <div class="page-tools"><button class="print-button" type="button">Print lesson</button><a href="releases.html#verification">Hardware testing pending</a></div>
+      <article><div class="release-card"><span class="eyebrow">Current package</span><h2 id="current">2026.12.30 · Drivetrain update</h2><p>Updated December 30, 2026. Hardware testing pending.</p><a class="button primary" href="downloads/VEX_Beginner_Starter_2026.12.30.zip" download>Download starter project</a><p class="small"><a href="downloads/VEX_Drivetrain_Validation_2026.12.30.zip" download>Separate validation kit</a> · <a href="downloads/SHA256SUMS.txt">Download checksums</a></p></div>
+<h2 id="changes">What changed</h2>
+<ul><li>One <code>drivetrain</code> object owns the drive commands.</li><li>Ordinary VEX motors for mechanisms; no MotorMech wrapper.</li><li>Encoder-only straight travel corrects left/right distance differences forward and backward.</li><li>Slew allows immediate output reductions for more responsive braking.</li><li>Settling checks both position and low measured speed.</li><li>Filtered, measured-time D damping has provisional defaults; I stays zero.</li><li>Plain commands still continue after a failed move. Selector and competition checks remain.</li></ul>
+<h2 id="updating">Update an existing robot project</h2>
+<ol><li>Back up the entire working robot project.</li><li>Open the new starter separately. Preserve your actual ports, reversals, cartridges, wheel size, external gearing, sensor ports, mechanisms, and routines.</li><li>Update the <code>src</code> and <code>include</code> files together. Do not mix old support files with the new configuration.</li><li>Transfer your robot settings and routines into the matching sections.</li><li>Use the new call names below, build with the VEX extension, and retest short moves before a full routine.</li></ol>
+<div class="table-wrap"><table><thead><tr><th>Previous syntax</th><th>Current syntax</th></tr></thead><tbody><tr><td><code>moveLinear(...)</code></td><td><code>drivetrain.moveLinear(...)</code></td></tr><tr><td><code>moveRotate(...)</code></td><td><code>drivetrain.moveRotate(...)</code></td></tr><tr><td><code>moveLinearHeading(...)</code></td><td><code>drivetrain.moveLinearHeading(...)</code></td></tr><tr><td><code>userDrive()</code></td><td><code>drivetrain.driverControl()</code></td></tr><tr><td><code>moveStop(...)</code></td><td><code>drivetrain.stop(...)</code></td></tr><tr><td>Older object template’s <code>drive.*</code></td><td><code>drivetrain.*</code></td></tr></tbody></table></div>
+<p>The current download is the beginner drivetrain starter. Earlier object-template code is not a second current release. The previously tracked MotorMech constructor redesign is superseded by the decision to use ordinary VEX motors.</p>
+<h2 id="verification">What was actually verified</h2>
+<p>The control-code release passed <strong>107 local C++11 test-double assertions</strong>, including mixed motors, alternate controls, failure continuation, and Brain test mode. Main source, headers, and device examples also compiled against those test doubles.</p>
+<p><strong>These are not actual VEX SDK builds or physical robot tests.</strong> The gains, accuracy, settling behavior, and complete routine timing still need robot verification. Earlier reports of working movement apply to the earlier robot program, not proof of this new control implementation.</p>
+<p>The website refresh updates presentation and package documentation; it does not change the released robot control source. The validation kit records its original test scope.</p>
+<h2 id="matching">Keep guide and package together</h2>
+<p>Use the versioned download linked above. Its README and EXAMPLES travel with the project. Legacy download names remain compatibility aliases to this same starter. For future releases, coaches update <code>site.json</code> and the package files together; see <a href="publish.html">Maintain this guide</a>.</p>
+</article>
+      <nav class="page-navigation" aria-label="Previous and next lesson"><a href="troubleshooting.html"><small>Previous</small>Troubleshooting</a><a href="publish.html"><small>Next</small>Maintain this guide</a></nav>
+    </main>
+    <aside class="toc" aria-label="On this page"><strong>On this page</strong><nav><ul><li><a href="#current">2026.12.30 · Drivetrain update</a></li><li><a href="#changes">What changed</a></li><li><a href="#updating">Update an existing robot project</a></li><li><a href="#verification">What was actually verified</a></li><li><a href="#matching">Keep guide and package together</a></li></ul></nav></aside>
+  </div>
+  <footer><span>Bishop Chatard Robotics · 5690</span><span>Blue & white. Built to learn.</span><a href="https://www.bishopchatard.org/">School website</a><a href="publish.html">For coaches</a></footer>
+  <div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

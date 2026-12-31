@@ -1,0 +1,19 @@
+<p>This page is for coaches. Students only need the starter download and lessons.</p>
+<h2 id="edit">Edit content in one place</h2>
+<div class="table-wrap"><table><thead><tr><th>Change</th><th>Edit</th></tr></thead><tbody><tr><td>Lesson wording and examples</td><td><code>content/&lt;page&gt;.html</code></td></tr><tr><td>Version, date, status, downloads, navigation</td><td><code>site.json</code></td></tr><tr><td>Header, footer, and shared layout</td><td><code>templates/page.html</code></td></tr><tr><td>Colors, spacing, responsive and print styles</td><td><code>assets/style.css</code></td></tr><tr><td>Search, copy, menu, and highlighting</td><td><code>assets/site.js</code></td></tr></tbody></table></div>
+<p>Lesson files contain only their page content. Preserve the simple HTML tags and edit the text between them. Code blocks have a filename label; escape <code>&amp;</code> as <code>&amp;amp;</code> and <code>&lt;</code> as <code>&amp;lt;</code> inside HTML examples. The builder generates navigation, page contents, search, release labels, and downloads.</p>
+<p><strong>Do not edit generated root pages or assets/search-index.js directly.</strong> The next build replaces them. No student coding files or build steps are added to the robot project.</p>
+<h2 id="release">Publish a new package version</h2>
+<ol><li>Put the tested starter ZIP and its separate validation ZIP in <code>packages/</code>. Use versioned filenames.</li><li>Update version, date, status, and filenames in <code>site.json</code>.</li><li>Update affected lessons, <code>content/releases.html</code>, and the package README/EXAMPLES together.</li><li>Run the build and checks below. Preview the generated pages.</li><li>Commit the changes. With the supplied Pages workflow enabled, GitHub builds, checks, and deploys them.</li><li>Open the live site and test the versioned download. Only describe SDK or robot tests as passed after actually running them.</li></ol>
+<div class="code-block" data-file="Terminal · from the website folder"><pre><code>python3 tools/build.py
+python3 tools/check.py _site</code></pre></div>
+<p>The build needs Python 3 only. It does not install a theme, framework, or package manager. To refresh the included root HTML for manual uploads, run <code>python3 tools/build.py --output .</code>.</p>
+<h2 id="hosting">GitHub Pages setup</h2>
+<p>The previously inspected repository published from <strong>main / root</strong>. To use automatic source builds, upload this package’s contents, including <code>.github/workflows/pages.yml</code>, then set <strong>Settings → Pages → Source → GitHub Actions</strong>. The workflow can also be run manually from Actions.</p>
+<p>If keeping branch/root hosting, build locally with <code>--output .</code> and upload the generated HTML, assets, and downloads together. Uploading only source lesson fragments will not refresh that deployment mode.</p>
+<h2 id="logo">Team logo</h2>
+<p>The supplied Trobotics logo is stored in <code>assets/team-logo.jpg</code> and used on every page. It loads from this website, including offline copies, without depending on Google Drive.</p>
+<p>To replace it, upload a new image at the same path or update <code>logo</code> in <code>site.json</code>. Keep its proportions and white background. <a href="@@LOGOSOURCE@@">Original team-logo source.</a></p>
+<h2 id="checks">What the checks cover</h2>
+<p>The local checker verifies links and anchors, unique IDs, image labels, current download hashes, generated navigation, and code examples using current drivetrain calls. Search is generated from lesson content so it cannot retain old snippets after a build.</p>
+<p>Before a release, also check phone navigation, keyboard focus, search results, copied code, printed lessons, and the actual downloadable project. An automated website check does not verify robot accuracy.</p>

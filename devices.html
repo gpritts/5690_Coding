@@ -1,37 +1,69 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Button controls: motors and pneumatics | Bishop Chatard High School Robotics · 5690</title><meta name="description" content="Copy only the examples your robot needs. Keep your controls together in the driver loop."><link rel="stylesheet" href="assets/style.css"><script defer src="assets/search-index.js"></script><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><a class="brand" href="index.html"><span class="mark">5690</span><span class="brand-name">Bishop Chatard <span class="brand-line">High School Robotics</span></span></a><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><span class="top-label">VEX COMPETITION PROGRAM 5690</span></header><aside class="sidebar" id="sidebar"><label for="search">Find a topic</label><input id="search" type="search" placeholder="Search the guide…" autocomplete="off"><div id="results" aria-live="polite"></div><nav aria-label="Guide navigation"><p class="nav-group">Start here</p><a href="index.html">Overview</a><a href="setup.html">Set up your robot</a><p class="nav-group">Learn the template</p><a href="driver.html">Driver controls</a><a aria-current="page" href="devices.html">Button controls: motors and pneumatics</a><a href="autonomous.html">Write and select autonomous</a><p class="nav-group">Reference</p><a href="reference.html">Command reference</a><a href="tuning.html">Tune with P first</a><a href="troubleshooting.html">Troubleshooting</a><p class="nav-group">For coaches</p><a href="publish.html">Publish on GitHub Pages</a></nav><a class="download" href="downloads/VEX_Beginner_Starter.zip" download>↓ Download C++ project</a></aside><div class="layout"><main id="main" tabindex="-1"><p class="eyebrow">Learn the template / BISHOP CHATARD · 5690</p><h1>Button controls: motors and pneumatics</h1><p class="lead">Copy only the examples your robot needs. Keep your controls together in the driver loop.</p><article><h2 id="add-an-intake-motor">Add an intake motor</h2>
-<p>In <code>include/robot-config.h</code>, under YOUR ADDITIONAL DEVICES:</p>
-<pre><code>extern vex::motor Intake;</code></pre>
-<p>In <code>src/robot-config.cpp</code>, above vexcodeInit():</p>
-<pre><code>motor Intake(PORT7, ratio18_1, false);</code></pre>
-<p>Use an unused port. ratio18_1 is green/200 rpm; ratio36_1 is red/100; ratio6_1 is blue/600. Change false to true to reverse the motor.</p>
-<p>Inside the driver loop in main.cpp, below userDrive():</p>
-<pre><code>if (Controller1.ButtonR1.pressing()) Intake.spin(fwd, 100, pct);
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add ordinary VEX motors, pneumatics, and sensors.">
+  <meta name="theme-color" content="#303fba">
+  <title>Mechanisms · 5690 Robotics</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/search-index.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="5690 Robotics home">
+      <span class="logo-frame"><img class="team-logo" src="https://drive.google.com/thumbnail?id=1MDlGYP0TRBj07zUmhPOaZxSaanwkFkgt&amp;sz=w400" alt="Trobotics team logo" width="76" height="64" referrerpolicy="no-referrer"><span class="logo-fallback" hidden>5690</span></span>
+      <span><strong>Trobotics <span class="brand-number">5690</span></strong><small>Bishop Chatard High School</small></span>
+    </a>
+    <div class="header-actions"><a class="release-link" href="releases.html">Version 2026.12.30</a><a class="button primary header-download" href="downloads/VEX_Beginner_Starter_2026.12.30.zip" download>Download starter <span aria-hidden="true">↓</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="navigation">
+      <div class="search"><label for="search-input">Search the guide <kbd>/</kbd></label><input id="search-input" type="search" placeholder="Try “stops short”" autocomplete="off" aria-controls="search-results"><p id="search-status" class="sr-only" role="status"></p><ul id="search-results" hidden></ul></div>
+      <nav aria-label="Guide"><p class="nav-group">Get started</p><ul><li><a href="index.html">Start here</a></li><li><a href="setup.html">Setup</a></li></ul><p class="nav-group">Learn</p><ul><li><a href="driver.html">Driver control</a></li><li><a href="devices.html" aria-current="page">Mechanisms</a></li><li><a href="autonomous.html">Autonomous</a></li><li><a href="tuning.html">Tuning</a></li></ul><p class="nav-group">Look it up</p><ul><li><a href="reference.html">Command reference</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="releases.html">Versions &amp; updates</a></li></ul><p class="nav-group">For coaches</p><ul><li><a href="publish.html">Maintain this guide</a></li></ul></nav>
+      <div class="sidebar-note"><strong>Built for your first robot.</strong><p>Simple C++.<br>One step at a time.</p></div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="page-meta"><span>Learn</span><span>December 30, 2026</span></div>
+      <h1>Mechanisms</h1><p class="lede">Add ordinary VEX motors, pneumatics, and sensors.</p>
+      <div class="page-tools"><button class="print-button" type="button">Print lesson</button><a href="releases.html#verification">Hardware testing pending</a></div>
+      <article><div class="lesson-goal"><strong>What you’ll do</strong><p>Add only the mechanisms your robot needs.</p><strong>Files to edit</strong><p><code>robot-config.h/.cpp</code>, then <code>main.cpp</code> and <code>user-functions.cpp</code>.</p></div>
+<h2 id="motor">Add an intake motor</h2>
+<p>Use one matching declaration and definition. There is no MotorMech wrapper.</p>
+<div class="code-block" data-file="include/robot-config.h · add under additional devices"><div class="code-header"><span>include/robot-config.h · add under additional devices</span></div><pre><code class="language-cpp">extern vex::motor Intake;</code></pre></div>
+<div class="code-block" data-file="src/robot-config.cpp · add above vexcodeInit()"><div class="code-header"><span>src/robot-config.cpp · add above vexcodeInit()</span></div><pre><code class="language-cpp">motor Intake(PORT7, MOTOR_11W_GREEN, false);</code></pre></div>
+<p>Choose an unused Smart Port and the installed cartridge. Change <code>false</code> to <code>true</code> to reverse this motor.</p>
+<div class="code-block" data-file="src/main.cpp · insert inside the driver loop"><div class="code-header"><span>src/main.cpp · insert inside the driver loop</span></div><pre><code class="language-cpp">if (Controller1.ButtonR1.pressing()) Intake.spin(fwd, 100, pct);
 else if (Controller1.ButtonR2.pressing()) Intake.spin(reverse, 100, pct);
-else Intake.stop(coast);</code></pre>
-<p>R1 runs forward, R2 runs backward, and releasing both stops. Add <code>Intake.stop(coast);</code> inside stopMechanisms() in user-functions.cpp so disable and movement failure also stop it.</p>
-<p>For autonomous, use <code>autonSpin(Intake, 80.0);</code> and <code>autonStop(Intake);</code>. These let the intake run during driving; new spin actions are skipped after a failed move.</p>
-<h2 id="add-a-pneumatic-output">Add a pneumatic output</h2>
-<p>Declare it in robot-config.h:</p>
-<pre><code>extern vex::digital_out Clamp;</code></pre>
-<p>Define it in robot-config.cpp, above vexcodeInit():</p>
-<pre><code>digital_out Clamp(Brain.ThreeWirePort.A);</code></pre>
-<p>Inside vexcodeInit(), add <code>Clamp.set(false);</code> for its startup output.</p>
-<p>In the driver loop:</p>
-<pre><code>if (Controller1.ButtonL1.pressing()) Clamp.set(true);
-else if (Controller1.ButtonL2.pressing()) Clamp.set(false);</code></pre>
-<p>The output stays in its last state after release. Which state opens or closes the mechanism depends on the plumbing. In autonomous use <code>autonSet(Clamp, true);</code> or <code>autonSet(Clamp, false);</code> so failed movements skip later pneumatic actions.</p>
-<h2 id="add-a-third-drive-motor">Add a third drive motor</h2>
-<ol><li>Enable its declaration in robot-config.h.</li><li>Enable its definition in robot-config.cpp and choose its motor type.</li><li>Add its name to the matching side list, for example:</li></ol>
-<pre><code>DriveSide LeftDrive = {LeftFront, LeftRear, LeftExtra};</code></pre>
-<p>Use MOTOR_5_5W for a 5.5W motor or the appropriate MOTOR_11W type. The default green 11W and 5.5W motors both run at 200 rpm. Mixed free speeds require matching mechanical gearing; software alone does not fix that.</p>
-<h2 id="your-own-function">Your own function</h2>
-<p>Declare it in <code>include/user-functions.h</code>:</p>
-<pre><code>void driveOneFoot();</code></pre>
-<p>Write its body in <code>src/user-functions.cpp</code>, under YOUR CUSTOM FUNCTIONS:</p>
-<pre><code>void driveOneFoot() {
-  moveLinear(12.0, 35.0, 4000);
-}</code></pre>
-<p>Call <code>driveOneFoot();</code> inside an autonomous routine. To add another routine to the selector, declare it in autons.h, define it in autons.cpp, and add its label/function pair to the list in autons.cpp. Keep NONE first.</p>
-<h2 id="optional-heading-correction">Optional heading correction</h2>
-<p>Use <code>moveLinearHeading(12.0, 35.0, 4000);</code> instead of moveLinear when you want to hold the starting inertial heading. Ordinary moveLinear controls distance only. Both use the same distance gains.</p>
-<p>Leave the advanced I/D gains at zero while learning P control. The default slew limit is 150 voltage percentage points per second; zero disables it. Default settling is 0.5 inch or 2 degrees for 200 milliseconds. These settings belong in the advanced section, not in your first lesson.</p></article><nav class="neighbors" aria-label="Page navigation"><a href="driver.html"><small>← PREVIOUS</small>Driver controls</a><a href="autonomous.html"><small>NEXT →</small>Write and select autonomous</a></nav><footer>Bishop Chatard High School Robotics · VEX Program 5690<br>Blue &amp; White · <a href="https://www.bishopchatard.org/">Bishop Chatard High School</a><br>Robot-specific setup and tuning required.</footer></main><aside class="toc" aria-label="On this page"><strong>ON THIS PAGE</strong><a href="#add-an-intake-motor">Add an intake motor</a><a href="#add-a-pneumatic-output">Add a pneumatic output</a><a href="#add-a-third-drive-motor">Add a third drive motor</a><a href="#your-own-function">Your own function</a><a href="#optional-heading-correction">Optional heading correction</a></aside></div></body></html>
+else Intake.stop(coast);</code></pre></div>
+<p><strong>What should happen:</strong> R1 runs forward, R2 runs backward, and releasing both stops the intake.</p>
+<div class="code-block" data-file="src/user-functions.cpp · insert inside stopMechanisms()"><div class="code-header"><span>src/user-functions.cpp · insert inside stopMechanisms()</span></div><pre><code class="language-cpp">Intake.stop(coast);</code></pre></div>
+<p>This adds the intake to the template’s cleanup at disable and the end of a routine. A single failed drive move does not automatically stop it.</p>
+<details><summary>Holding an arm at rest</summary><p>Declare <code>extern vex::motor Arm;</code> in the header and define <code>motor Arm(PORT8, MOTOR_11W_GREEN, false);</code> in the configuration. Inside <code>vexcodeInit()</code>, add <code>Arm.setStopping(hold);</code>. Do not pass <code>hold</code> as a fourth constructor argument. Use <code>Arm.stop();</code> to apply that default.</p></details>
+<h2 id="pneumatic">Add a pneumatic output</h2>
+<div class="code-block" data-file="include/robot-config.h · add declaration"><div class="code-header"><span>include/robot-config.h · add declaration</span></div><pre><code class="language-cpp">extern vex::digital_out Clamp;</code></pre></div>
+<div class="code-block" data-file="src/robot-config.cpp · add above vexcodeInit()"><div class="code-header"><span>src/robot-config.cpp · add above vexcodeInit()</span></div><pre><code class="language-cpp">digital_out Clamp(Brain.ThreeWirePort.A);</code></pre></div>
+<p>Add <code>Clamp.set(false);</code> inside <code>vexcodeInit()</code> to set its startup output.</p>
+<div class="code-block" data-file="src/main.cpp · insert inside the driver loop"><div class="code-header"><span>src/main.cpp · insert inside the driver loop</span></div><pre><code class="language-cpp">if (Controller1.ButtonL1.pressing()) Clamp.set(true);
+else if (Controller1.ButtonL2.pressing()) Clamp.set(false);</code></pre></div>
+<p><strong>What should happen:</strong> L1 sets the output on, L2 sets it off, and releasing the buttons keeps the last state. Plumbing determines which state opens the mechanism.</p>
+<h2 id="auton">Use mechanisms in autonomous</h2>
+<div class="code-block" data-file="src/autons.cpp · insert inside a routine after adding the devices"><div class="code-header"><span>src/autons.cpp · insert inside a routine after adding the devices</span></div><pre><code class="language-cpp">autonSpin(Intake, 80.0);                // Run while driving.
+drivetrain.moveLinear(12.0, 50.0, 4000);
+autonStop(Intake);
+autonSet(Clamp, true);</code></pre></div>
+<p>New spin/set actions check the current autonomous or Brain-test mode. A previous failed move does not prevent them from running. <code>autonStop</code> stops the named motor.</p>
+<h2 id="sensors">Choose the right sensor port</h2>
+<div class="table-wrap"><table><thead><tr><th>Device</th><th>Type</th><th>Port</th></tr></thead><tbody><tr><td>Pneumatic solenoid</td><td><code>vex::digital_out</code></td><td>Brain.ThreeWirePort.A–H</td></tr><tr><td>Limit switch</td><td><code>vex::limit</code></td><td>Brain.ThreeWirePort.A–H</td></tr><tr><td>Distance sensor</td><td><code>vex::distance</code></td><td>Smart Port</td></tr><tr><td>Rotation sensor</td><td><code>vex::rotation</code></td><td>Smart Port</td></tr></tbody></table></div>
+<aside class="callout"><strong>Names and types must match.</strong><p>Headers use explicit <code>vex::</code> types. The template imports common names for .cpp files. Do not add <code>using namespace vex;</code>: the SDK’s drivetrain type conflicts with our <code>drivetrain</code> object. Use a <code>vex::</code> prefix for additional SDK types.</p></aside>
+</article>
+      <nav class="page-navigation" aria-label="Previous and next lesson"><a href="driver.html"><small>Previous</small>Driver control</a><a href="autonomous.html"><small>Next</small>Autonomous</a></nav>
+    </main>
+    <aside class="toc" aria-label="On this page"><strong>On this page</strong><nav><ul><li><a href="#motor">Add an intake motor</a></li><li><a href="#pneumatic">Add a pneumatic output</a></li><li><a href="#auton">Use mechanisms in autonomous</a></li><li><a href="#sensors">Choose the right sensor port</a></li></ul></nav></aside>
+  </div>
+  <footer><span>Bishop Chatard Robotics · 5690</span><span>Blue & white. Built to learn.</span><a href="https://www.bishopchatard.org/">School website</a><a href="publish.html">For coaches</a></footer>
+  <div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

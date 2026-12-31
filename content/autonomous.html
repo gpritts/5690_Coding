@@ -1,0 +1,28 @@
+<div class="lesson-goal"><strong>What you’ll do</strong><p>Write a routine, select it, and run it in autonomous mode.</p><strong>Files to edit</strong><p><code>src/autons.cpp</code> and <code>include/autons.h</code>.</p></div>
+<h2 id="routine">Write your steps</h2>
+<p>Start by editing the existing <code>DriveTest</code> routine. Do not add a second definition.</p>
+<div class="code-block" data-file="src/autons.cpp · replace DriveTest()"><pre><code class="language-cpp">void DriveTest() {
+  drivetrain.moveLinear(12.0, 50.0, 4000);  // Forward.
+  drivetrain.moveLinear(-12.0, 50.0, 4000); // Backward.
+}</code></pre></div>
+<p>Positive distance means forward. Positive angle means right. Turns are relative to the direction the robot faces when the command starts.</p>
+<aside class="callout"><strong>A cap is a limit, not a speed target.</strong><p><code>50.0</code> limits voltage to 50%. The controller may use less. <code>4000</code> allows up to four seconds; a settled move returns sooner.</p></aside>
+<h2 id="selector">Select and run</h2>
+<ol><li>Build, download, and keep the robot still for calibration.</li><li>While disabled, use controller Left/Right or tap the Brain to select a routine.</li><li>Use field control or a competition switch to start autonomous. Selecting a routine alone does not run it.</li><li>Read the Brain’s move result, error, and duration while testing.</li></ol>
+<p><strong>NONE</strong> does nothing. <strong>DRIVE TEST</strong> ships as a 12-inch move. <strong>TURN TEST</strong> ships as a 90-degree turn. <strong>AUTON 1</strong> is a 12-inch square using ordinary encoder-only linear moves.</p>
+<p><strong>What should happen:</strong> each line runs in order. The square aims to return near its start, but errors accumulate; it is not a guarantee or a ready-made 15-second match routine.</p>
+<h2 id="new-routine">Add a new routine</h2>
+<div class="code-block" data-file="include/autons.h · add declaration"><pre><code class="language-cpp">void MyAuton();</code></pre></div>
+<div class="code-block" data-file="src/autons.cpp · add above the selector list"><pre><code class="language-cpp">void MyAuton() {
+  drivetrain.moveLinear(24.0, 70.0, 4000);
+  drivetrain.moveRotate(90.0, 30.0, 4000);
+}</code></pre></div>
+<div class="code-block" data-file="src/autons.cpp · add a row inside autons[]"><pre><code class="language-cpp">{"MY AUTON", MyAuton},</code></pre></div>
+<p>Keep NONE first. Leave <code>auton_runner();</code> in <code>main.cpp</code> so the selector still works.</p>
+<h2 id="failures">If a move fails</h2>
+<p>A timed-out or failed move stops that drive move and returns. The next statement still executes. Every later move checks its own devices and competition mode. No <code>if</code>, <code>!</code>, or <code>return</code> is required in student routines.</p>
+<p>A failed drive move does not stop a running intake. Stop mechanisms explicitly where needed. If a turn fails, later moves may follow the wrong path; inspect the result before trusting the routine.</p>
+<h2 id="brain-test">Optional controller-free Brain test</h2>
+<details><summary>Enable standalone testing</summary><ol><li>Set <code>ENABLE_BRAIN_AUTON_TEST = true</code> in configuration. This is disabled by default.</li><li>Disconnect field control and the competition switch.</li><li>Tap the top half to select; tap and release the bottom half to run after a three-second delay.</li><li>Use Brain Stop to end the program.</li><li>Set the option back to <code>false</code> for competition and normal driving.</li></ol><p>This mode registers no driver callback and refuses to run with competition control connected. Never make <code>autonEnabled()</code> always return true.</p></details>
+<h2 id="time-budget">Check the complete 15 seconds</h2>
+<p>Time the whole routine—including mechanisms and waits—three times. Aim for <strong>14 seconds or less</strong>, then verify with competition control set to 15 seconds. Remove unnecessary waits and travel before raising caps where stopping remains reliable. Shorter timeouts cut moves short; they do not make the robot faster.</p>

@@ -1,29 +1,68 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Write and select autonomous | Bishop Chatard High School Robotics · 5690</title><meta name="description" content="Build a readable sequence, then register it in the selector."><link rel="stylesheet" href="assets/style.css"><script defer src="assets/search-index.js"></script><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><a class="brand" href="index.html"><span class="mark">5690</span><span class="brand-name">Bishop Chatard <span class="brand-line">High School Robotics</span></span></a><button class="menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><span class="top-label">VEX COMPETITION PROGRAM 5690</span></header><aside class="sidebar" id="sidebar"><label for="search">Find a topic</label><input id="search" type="search" placeholder="Search the guide…" autocomplete="off"><div id="results" aria-live="polite"></div><nav aria-label="Guide navigation"><p class="nav-group">Start here</p><a href="index.html">Overview</a><a href="setup.html">Set up your robot</a><p class="nav-group">Learn the template</p><a href="driver.html">Driver controls</a><a href="devices.html">Button controls: motors and pneumatics</a><a aria-current="page" href="autonomous.html">Write and select autonomous</a><p class="nav-group">Reference</p><a href="reference.html">Command reference</a><a href="tuning.html">Tune with P first</a><a href="troubleshooting.html">Troubleshooting</a><p class="nav-group">For coaches</p><a href="publish.html">Publish on GitHub Pages</a></nav><a class="download" href="downloads/VEX_Beginner_Starter.zip" download>↓ Download C++ project</a></aside><div class="layout"><main id="main" tabindex="-1"><p class="eyebrow">Learn the template / BISHOP CHATARD · 5690</p><h1>Write and select autonomous</h1><p class="lead">Build a readable sequence, then register it in the selector.</p><article>
-<h2 id="the-included-12-inch-square-test">The included 12-inch square test</h2><p class="file">EDIT <code>src/autons.cpp</code></p><pre><code>void Auton1() {
-  // 12-inch square test. Targets the starting position and direction.
-  // Tune with DRIVE TEST and TURN TEST first. Errors can accumulate.
-
-  moveLinear(12.0, 35.0, 4000);  // Side 1.
-  moveRotate(90.0, 25.0, 4000);
-
-  moveLinear(12.0, 35.0, 4000);  // Side 2.
-  moveRotate(90.0, 25.0, 4000);
-
-  moveLinear(12.0, 35.0, 4000);  // Side 3.
-  moveRotate(90.0, 25.0, 4000);
-
-  moveLinear(12.0, 35.0, 4000);  // Side 4: return toward the starting position.
-  moveRotate(90.0, 25.0, 4000);  // Face the original direction.
-}</code></pre><p>Select <strong>AUTON 1</strong> to drive four 12-inch sides with four 90-degree right turns. It uses <code>moveLinear()</code>, without heading correction. The final turn targets the original orientation.</p><p>Mark the start position and direction. Measure the final offset after the test to assess calibration. Turn error and wheel slip accumulate, so an exact physical return is not guaranteed. This test can take longer than a match autonomous period.</p><p>Every movement waits until finished or failed. Positive distance is forward; positive angle is right. Turns are relative to the orientation at the beginning of each call.</p>
-<h2 id="add-your-own-routine">Add your own routine</h2><ol><li>In <code>include/autons.h</code>, add a declaration:</li></ol><pre><code>void LeftSide();</code></pre><ol start="2"><li>In <code>src/autons.cpp</code>, add a short label and the function name to the existing <code>autons[]</code> list. Keep NONE first:</li></ol><pre><code>const autonsTuple autons[] = {
-  {&quot;NONE&quot;,       noAuton},
-  {&quot;DRIVE TEST&quot;, DriveTest},
-  {&quot;TURN TEST&quot;,  TurnTest},
-  {&quot;AUTON 1&quot;,    Auton1},
-  {&quot;LEFT SIDE&quot;,  LeftSide},
-};</code></pre><ol start="3"><li>Write the function below the other routines:</li></ol><pre><code>void LeftSide() {
-  moveLinear(18.0, 30.0, 5000);
-  moveRotate(-90.0, 25.0, 4000);
-}</code></pre><p>The number of routines updates automatically from the list. You do not need to edit the selector’s supporting code.</p>
-<h2 id="select-and-run">Select and run</h2><ol><li>Run the program and keep the robot still while the inertial sensor calibrates.</li><li>While disabled, use controller Left/Right or tap the Brain screen to choose a routine. The name appears on both screens.</li><li>Use a competition switch or field controller to enable autonomous. Selecting a routine does not start movement.</li></ol><p>Selection is locked while enabled. If standalone driver operation prevents selection, use a competition switch to disable first. Selection resets to NONE when the program restarts.</p>
-<h2 id="what-happens-when-a-move-fails">What happens when a move fails?</h2><p>A timeout, lost device, invalid command, or cancelled move sets an internal failure state. The drive and enabled mechanism stops run. Later movement and mechanism action helpers skip themselves for this run. A new autonomous run resets that state.</p><aside class="note"><strong>Use the autonomous helpers</strong><p>Failure skips helper actions; it does not exit the C++ routine. Raw commands such as Intake.spin(...) or Clamp.set(...) still execute and bypass the check. Use autonSpin, autonSet and autonStop in your autonomous sequence, and enable each motor’s stop in stopMechanisms().</p></aside><p>All three movement arguments are required. The timeout belongs to that move; it is not a guarantee of completion time. Plan the whole routine to fit the available autonomous period.</p></article><nav class="neighbors" aria-label="Page navigation"><a href="devices.html"><small>← PREVIOUS</small>Button controls: motors and pneumatics</a><a href="reference.html"><small>NEXT →</small>Command reference</a></nav><footer>Bishop Chatard High School Robotics · VEX Program 5690<br>Blue &amp; White · <a href="https://www.bishopchatard.org/">Bishop Chatard High School</a><br>Robot-specific setup and tuning required.</footer></main><aside class="toc" aria-label="On this page"><strong>ON THIS PAGE</strong><a href="#the-included-12-inch-square-test">The included 12-inch square test</a><a href="#add-your-own-routine">Add your own routine</a><a href="#select-and-run">Select and run</a><a href="#what-happens-when-a-move-fails">What happens when a move fails?</a></aside></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Write moves, use the selector, and test your complete routine.">
+  <meta name="theme-color" content="#303fba">
+  <title>Autonomous · 5690 Robotics</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/search-index.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="5690 Robotics home">
+      <span class="logo-frame"><img class="team-logo" src="https://drive.google.com/thumbnail?id=1MDlGYP0TRBj07zUmhPOaZxSaanwkFkgt&amp;sz=w400" alt="Trobotics team logo" width="76" height="64" referrerpolicy="no-referrer"><span class="logo-fallback" hidden>5690</span></span>
+      <span><strong>Trobotics <span class="brand-number">5690</span></strong><small>Bishop Chatard High School</small></span>
+    </a>
+    <div class="header-actions"><a class="release-link" href="releases.html">Version 2026.12.30</a><a class="button primary header-download" href="downloads/VEX_Beginner_Starter_2026.12.30.zip" download>Download starter <span aria-hidden="true">↓</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="navigation">
+      <div class="search"><label for="search-input">Search the guide <kbd>/</kbd></label><input id="search-input" type="search" placeholder="Try “stops short”" autocomplete="off" aria-controls="search-results"><p id="search-status" class="sr-only" role="status"></p><ul id="search-results" hidden></ul></div>
+      <nav aria-label="Guide"><p class="nav-group">Get started</p><ul><li><a href="index.html">Start here</a></li><li><a href="setup.html">Setup</a></li></ul><p class="nav-group">Learn</p><ul><li><a href="driver.html">Driver control</a></li><li><a href="devices.html">Mechanisms</a></li><li><a href="autonomous.html" aria-current="page">Autonomous</a></li><li><a href="tuning.html">Tuning</a></li></ul><p class="nav-group">Look it up</p><ul><li><a href="reference.html">Command reference</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="releases.html">Versions &amp; updates</a></li></ul><p class="nav-group">For coaches</p><ul><li><a href="publish.html">Maintain this guide</a></li></ul></nav>
+      <div class="sidebar-note"><strong>Built for your first robot.</strong><p>Simple C++.<br>One step at a time.</p></div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="page-meta"><span>Learn</span><span>December 30, 2026</span></div>
+      <h1>Autonomous</h1><p class="lede">Write moves, use the selector, and test your complete routine.</p>
+      <div class="page-tools"><button class="print-button" type="button">Print lesson</button><a href="releases.html#verification">Hardware testing pending</a></div>
+      <article><div class="lesson-goal"><strong>What you’ll do</strong><p>Write a routine, select it, and run it in autonomous mode.</p><strong>Files to edit</strong><p><code>src/autons.cpp</code> and <code>include/autons.h</code>.</p></div>
+<h2 id="routine">Write your steps</h2>
+<p>Start by editing the existing <code>DriveTest</code> routine. Do not add a second definition.</p>
+<div class="code-block" data-file="src/autons.cpp · replace DriveTest()"><div class="code-header"><span>src/autons.cpp · replace DriveTest()</span></div><pre><code class="language-cpp">void DriveTest() {
+  drivetrain.moveLinear(12.0, 50.0, 4000);  // Forward.
+  drivetrain.moveLinear(-12.0, 50.0, 4000); // Backward.
+}</code></pre></div>
+<p>Positive distance means forward. Positive angle means right. Turns are relative to the direction the robot faces when the command starts.</p>
+<aside class="callout"><strong>A cap is a limit, not a speed target.</strong><p><code>50.0</code> limits voltage to 50%. The controller may use less. <code>4000</code> allows up to four seconds; a settled move returns sooner.</p></aside>
+<h2 id="selector">Select and run</h2>
+<ol><li>Build, download, and keep the robot still for calibration.</li><li>While disabled, use controller Left/Right or tap the Brain to select a routine.</li><li>Use field control or a competition switch to start autonomous. Selecting a routine alone does not run it.</li><li>Read the Brain’s move result, error, and duration while testing.</li></ol>
+<p><strong>NONE</strong> does nothing. <strong>DRIVE TEST</strong> ships as a 12-inch move. <strong>TURN TEST</strong> ships as a 90-degree turn. <strong>AUTON 1</strong> is a 12-inch square using ordinary encoder-only linear moves.</p>
+<p><strong>What should happen:</strong> each line runs in order. The square aims to return near its start, but errors accumulate; it is not a guarantee or a ready-made 15-second match routine.</p>
+<h2 id="new-routine">Add a new routine</h2>
+<div class="code-block" data-file="include/autons.h · add declaration"><div class="code-header"><span>include/autons.h · add declaration</span></div><pre><code class="language-cpp">void MyAuton();</code></pre></div>
+<div class="code-block" data-file="src/autons.cpp · add above the selector list"><div class="code-header"><span>src/autons.cpp · add above the selector list</span></div><pre><code class="language-cpp">void MyAuton() {
+  drivetrain.moveLinear(24.0, 70.0, 4000);
+  drivetrain.moveRotate(90.0, 30.0, 4000);
+}</code></pre></div>
+<div class="code-block" data-file="src/autons.cpp · add a row inside autons[]"><div class="code-header"><span>src/autons.cpp · add a row inside autons[]</span></div><pre><code class="language-cpp">{"MY AUTON", MyAuton},</code></pre></div>
+<p>Keep NONE first. Leave <code>auton_runner();</code> in <code>main.cpp</code> so the selector still works.</p>
+<h2 id="failures">If a move fails</h2>
+<p>A timed-out or failed move stops that drive move and returns. The next statement still executes. Every later move checks its own devices and competition mode. No <code>if</code>, <code>!</code>, or <code>return</code> is required in student routines.</p>
+<p>A failed drive move does not stop a running intake. Stop mechanisms explicitly where needed. If a turn fails, later moves may follow the wrong path; inspect the result before trusting the routine.</p>
+<h2 id="brain-test">Optional controller-free Brain test</h2>
+<details><summary>Enable standalone testing</summary><ol><li>Set <code>ENABLE_BRAIN_AUTON_TEST = true</code> in configuration. This is disabled by default.</li><li>Disconnect field control and the competition switch.</li><li>Tap the top half to select; tap and release the bottom half to run after a three-second delay.</li><li>Use Brain Stop to end the program.</li><li>Set the option back to <code>false</code> for competition and normal driving.</li></ol><p>This mode registers no driver callback and refuses to run with competition control connected. Never make <code>autonEnabled()</code> always return true.</p></details>
+<h2 id="time-budget">Check the complete 15 seconds</h2>
+<p>Time the whole routine—including mechanisms and waits—three times. Aim for <strong>14 seconds or less</strong>, then verify with competition control set to 15 seconds. Remove unnecessary waits and travel before raising caps where stopping remains reliable. Shorter timeouts cut moves short; they do not make the robot faster.</p>
+</article>
+      <nav class="page-navigation" aria-label="Previous and next lesson"><a href="devices.html"><small>Previous</small>Mechanisms</a><a href="tuning.html"><small>Next</small>Tuning</a></nav>
+    </main>
+    <aside class="toc" aria-label="On this page"><strong>On this page</strong><nav><ul><li><a href="#routine">Write your steps</a></li><li><a href="#selector">Select and run</a></li><li><a href="#new-routine">Add a new routine</a></li><li><a href="#failures">If a move fails</a></li><li><a href="#brain-test">Optional controller-free Brain test</a></li><li><a href="#time-budget">Check the complete 15 seconds</a></li></ul></nav></aside>
+  </div>
+  <footer><span>Bishop Chatard Robotics · 5690</span><span>Blue & white. Built to learn.</span><a href="https://www.bishopchatard.org/">School website</a><a href="publish.html">For coaches</a></footer>
+  <div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

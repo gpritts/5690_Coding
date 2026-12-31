@@ -1,0 +1,21 @@
+<p>Start with the symptom. Fix one thing, build again, and repeat the same test.</p>
+<h2 id="wrong-direction">Robot moves or turns backward</h2>
+<ol><li>Check that each named motor is on the correct side and port.</li><li>Raise the wheels and briefly command forward at low output.</li><li>Reverse only the motors spinning the wrong way in <code>robot-config.cpp</code>.</li><li>Check a positive linear move, then a positive right turn.</li></ol>
+<p>Do not compensate for bad motor directions with negative gains. A sensor responding correctly by hand does not prove the drive motor configuration is correct.</p>
+<h2 id="short">Stops short</h2>
+<div class="table-wrap"><table><thead><tr><th>Brain result</th><th>Check</th><th>Next step</th></tr></thead><tbody><tr><td>TIMEOUT</td><td>Was it still moving? Was the final approach weak?</td><td>Allow enough test time, inspect friction, then tune P.</td></tr><tr><td>SETTLED</td><td>Wheel diameter, external ratio, slip, and tolerance</td><td>Correct geometry or mechanics; do not blindly add I.</td></tr><tr><td>Always off by a similar percentage</td><td>Distance conversion and gearing</td><td>Measure actual wheels and verify wheel turns per motor turn.</td></tr></tbody></table></div>
+<h2 id="overshoot">Overshoots or rocks</h2>
+<p>Reduce P slightly during the P-only lesson. When using P/D, try a small D adjustment for damping. Keep the cap fixed while comparing. Excessive D can make motion sluggish or noisy. Check loose parts and traction too.</p>
+<h2 id="slow">Moves too slowly</h2>
+<p>Check the command cap, P, D, and slew—not just the timeout. Raising a cap only helps when the controller wants more output. Start longer-distance testing at 70%, then increase in steps where stopping stays reliable. Time the complete routine, not just individual moves.</p>
+<h2 id="no-movement">Doesn’t move</h2>
+<ul><li><strong>NOT AUTON:</strong> selecting is not starting. Use competition control or the explicit Brain-test mode.</li><li><strong>INVALID INPUT:</strong> supply all three arguments, a nonzero allowed cap, and a positive timeout.</li><li><strong>Motor/device message:</strong> check the cable, port number, and side lists.</li><li><strong>Inertial message:</strong> keep still during calibration. Ordinary moveLinear can run without the sensor; turns cannot.</li><li><strong>CANCELLED:</strong> check whether competition control ended or disabled the routine.</li></ul>
+<p>Read the exact Brain result. Do not bypass mode checks by changing <code>autonEnabled()</code>.</p>
+<h2 id="compile">Won’t compile</h2>
+<ul><li>Use <code>drivetrain.moveLinear(...)</code>, not the old free-function call.</li><li>Match every header declaration to the definition’s name and type.</li><li>Use explicit <code>vex::</code> types in headers.</li><li>Remove added <code>using namespace vex;</code>; it conflicts with the drivetrain object.</li><li>Use <code>36.0 / 48.0</code>, not integer division.</li><li>Do not pass a stopping mode into a standard motor constructor. Set it inside <code>vexcodeInit()</code>.</li><li>Use one definition per device and function. Example snippets are not all meant to be pasted together.</li></ul>
+<h2 id="intake">Intake keeps running after a failed move</h2>
+<p>This is intentional: failure stops that drive move only. Add <code>autonStop(Intake);</code> where the intake should stop. Also put its stop command in <code>stopMechanisms()</code> for disable/end-of-routine cleanup.</p>
+<h2 id="blocked-driver">Joysticks stop responding during a mechanism action</h2>
+<p>Look for a long wait or a sensor-waiting loop inside driver control. Replace it with a short update function that checks once and returns. Adding a timeout limits blocking time but does not make it nonblocking.</p>
+<h2 id="help">Record a useful test result</h2>
+<p>Write down the guide/package version, command, Brain result, actual distance or angle, and elapsed time. Include motor cartridge, wheel diameter, and external ratio. These details make the next fix much easier.</p>

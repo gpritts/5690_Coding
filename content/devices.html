@@ -1,0 +1,29 @@
+<div class="lesson-goal"><strong>What you’ll do</strong><p>Add only the mechanisms your robot needs.</p><strong>Files to edit</strong><p><code>robot-config.h/.cpp</code>, then <code>main.cpp</code> and <code>user-functions.cpp</code>.</p></div>
+<h2 id="motor">Add an intake motor</h2>
+<p>Use one matching declaration and definition. There is no MotorMech wrapper.</p>
+<div class="code-block" data-file="include/robot-config.h · add under additional devices"><pre><code class="language-cpp">extern vex::motor Intake;</code></pre></div>
+<div class="code-block" data-file="src/robot-config.cpp · add above vexcodeInit()"><pre><code class="language-cpp">motor Intake(PORT7, MOTOR_11W_GREEN, false);</code></pre></div>
+<p>Choose an unused Smart Port and the installed cartridge. Change <code>false</code> to <code>true</code> to reverse this motor.</p>
+<div class="code-block" data-file="src/main.cpp · insert inside the driver loop"><pre><code class="language-cpp">if (Controller1.ButtonR1.pressing()) Intake.spin(fwd, 100, pct);
+else if (Controller1.ButtonR2.pressing()) Intake.spin(reverse, 100, pct);
+else Intake.stop(coast);</code></pre></div>
+<p><strong>What should happen:</strong> R1 runs forward, R2 runs backward, and releasing both stops the intake.</p>
+<div class="code-block" data-file="src/user-functions.cpp · insert inside stopMechanisms()"><pre><code class="language-cpp">Intake.stop(coast);</code></pre></div>
+<p>This adds the intake to the template’s cleanup at disable and the end of a routine. A single failed drive move does not automatically stop it.</p>
+<details><summary>Holding an arm at rest</summary><p>Declare <code>extern vex::motor Arm;</code> in the header and define <code>motor Arm(PORT8, MOTOR_11W_GREEN, false);</code> in the configuration. Inside <code>vexcodeInit()</code>, add <code>Arm.setStopping(hold);</code>. Do not pass <code>hold</code> as a fourth constructor argument. Use <code>Arm.stop();</code> to apply that default.</p></details>
+<h2 id="pneumatic">Add a pneumatic output</h2>
+<div class="code-block" data-file="include/robot-config.h · add declaration"><pre><code class="language-cpp">extern vex::digital_out Clamp;</code></pre></div>
+<div class="code-block" data-file="src/robot-config.cpp · add above vexcodeInit()"><pre><code class="language-cpp">digital_out Clamp(Brain.ThreeWirePort.A);</code></pre></div>
+<p>Add <code>Clamp.set(false);</code> inside <code>vexcodeInit()</code> to set its startup output.</p>
+<div class="code-block" data-file="src/main.cpp · insert inside the driver loop"><pre><code class="language-cpp">if (Controller1.ButtonL1.pressing()) Clamp.set(true);
+else if (Controller1.ButtonL2.pressing()) Clamp.set(false);</code></pre></div>
+<p><strong>What should happen:</strong> L1 sets the output on, L2 sets it off, and releasing the buttons keeps the last state. Plumbing determines which state opens the mechanism.</p>
+<h2 id="auton">Use mechanisms in autonomous</h2>
+<div class="code-block" data-file="src/autons.cpp · insert inside a routine after adding the devices"><pre><code class="language-cpp">autonSpin(Intake, 80.0);                // Run while driving.
+drivetrain.moveLinear(12.0, 50.0, 4000);
+autonStop(Intake);
+autonSet(Clamp, true);</code></pre></div>
+<p>New spin/set actions check the current autonomous or Brain-test mode. A previous failed move does not prevent them from running. <code>autonStop</code> stops the named motor.</p>
+<h2 id="sensors">Choose the right sensor port</h2>
+<div class="table-wrap"><table><thead><tr><th>Device</th><th>Type</th><th>Port</th></tr></thead><tbody><tr><td>Pneumatic solenoid</td><td><code>vex::digital_out</code></td><td>Brain.ThreeWirePort.A–H</td></tr><tr><td>Limit switch</td><td><code>vex::limit</code></td><td>Brain.ThreeWirePort.A–H</td></tr><tr><td>Distance sensor</td><td><code>vex::distance</code></td><td>Smart Port</td></tr><tr><td>Rotation sensor</td><td><code>vex::rotation</code></td><td>Smart Port</td></tr></tbody></table></div>
+<aside class="callout"><strong>Names and types must match.</strong><p>Headers use explicit <code>vex::</code> types. The template imports common names for .cpp files. Do not add <code>using namespace vex;</code>: the SDK’s drivetrain type conflicts with our <code>drivetrain</code> object. Use a <code>vex::</code> prefix for additional SDK types.</p></aside>

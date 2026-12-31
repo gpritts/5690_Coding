@@ -1,0 +1,28 @@
+<h2 id="three-arguments">Three values for every move</h2>
+<div class="parameters"><div><strong>1. Target</strong><p>Inches or degrees.<br>Negative = backward or left.</p></div><div><strong>2. Voltage cap</strong><p>1–100%.<br>A limit, not measured speed.</p></div><div><strong>3. Timeout</strong><p>Milliseconds.<br>1000 ms = 1 second.</p></div></div>
+<p>Each move blocks until it settles, fails, or times out. Then the next statement runs. New moves check their own devices and current mode.</p>
+<h2 id="linear">Move forward or backward</h2>
+<div class="code-block" data-file="src/autons.cpp · inside a routine"><pre><code class="language-cpp">drivetrain.moveLinear(12.0, 50.0, 4000);
+drivetrain.moveLinear(-12.0, 50.0, 4000);</code></pre></div>
+<p>Uses motor encoders for distance and left/right synchronization. <strong>No inertial sensor required.</strong> Default settling checks position, low speed, and agreement between sides.</p>
+<h2 id="rotate">Turn right or left</h2>
+<div class="code-block" data-file="src/autons.cpp · inside a routine"><pre><code class="language-cpp">drivetrain.moveRotate(90.0, 25.0, 4000);
+drivetrain.moveRotate(-90.0, 25.0, 4000);</code></pre></div>
+<p>Turns relative to the robot’s starting direction. Requires an installed, calibrated inertial sensor. Positive is right; negative is left.</p>
+<h2 id="heading">Move while holding heading</h2>
+<div class="code-block" data-file="src/autons.cpp · inside a routine"><pre><code class="language-cpp">drivetrain.moveLinearHeading(24.0, 70.0, 4000);</code></pre></div>
+<p>Uses encoders for distance and the starting inertial heading for steering. Requires a calibrated inertial sensor. Uses heading correction instead of encoder synchronization.</p>
+<h2 id="stopping">Stop or drive manually</h2>
+<div class="code-block" data-file="Insert only where needed"><pre><code class="language-cpp">drivetrain.stop();       // Default: brake.
+drivetrain.stop(coast);  // Explicit coast stop.</code></pre></div>
+<p><code>drivetrain.driverControl();</code> belongs in the existing driver loop. It reads the configured axes and independent driver caps.</p>
+<h2 id="mechanisms">Mechanisms in autonomous</h2>
+<p>First declare and configure the named devices using the <a href="devices.html">mechanism lesson</a>.</p>
+<div class="code-block" data-file="src/autons.cpp · inside a routine"><pre><code class="language-cpp">autonSpin(Intake, 80.0); // Positive forward; negative backward.
+autonStop(Intake);
+autonSet(Clamp, true);
+wait(250, msec);         // A blocking quarter-second pause.</code></pre></div>
+<p>The mechanism spin percentage is the VEX motor velocity percentage, distinct from the drivetrain move’s voltage cap. Spin/set helpers check the current autonomous/test mode. A failed drive move does not disable later mechanism actions or automatically stop a running intake.</p>
+<h2 id="limits">Output limits and checks</h2>
+<p>The move’s voltage cap applies to each motor after steering correction. Full scale is 12 V for an 11W drive motor and 8 V for a 5.5W drive motor. There is no redundant global autonomous output cap.</p>
+<p>Commands reject invalid inputs and missing required devices. Competition checks remain active. Plain calls are enough; students do not need to handle the returned boolean.</p>

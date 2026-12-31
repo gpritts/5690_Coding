@@ -1,0 +1,27 @@
+<div class="lesson-goal"><strong>What you’ll do</strong><p>Make the project match the robot on your table.</p><strong>Files to edit</strong><p><code>src/robot-config.cpp</code>; <code>include/robot-config.h</code> only when adding devices.</p></div>
+<h2 id="open">Open the starter</h2>
+<ol><li><a href="downloads/@@PACKAGE@@" download>Download</a> and unzip the starter.</li><li>Open the <strong>VEX_Beginner_Starter</strong> folder itself in VS Code.</li><li>Keep the <code>.vscode</code> and <code>vex</code> folders and makefile. Let the VEX extension finish SDK setup.</li><li>Use the extension’s Build button after configuring the robot.</li></ol>
+<p>If the project is not recognized, create a V5 C++ Empty Project and copy this starter’s <code>src</code> and <code>include</code> folders into it. Keep the extension’s generated build files.</p>
+<h2 id="motors">Match the drive motors</h2>
+<p>The generic preset is two green 11W motors per side. Stand behind the robot when deciding left and right. Replace the four definitions with your actual ports and cartridges.</p>
+<div class="code-block" data-file="src/robot-config.cpp · replace the four motor definitions"><pre><code class="language-cpp">DriveMotor LeftFront (PORT1, MOTOR_11W_GREEN, false);
+DriveMotor LeftRear  (PORT2, MOTOR_11W_GREEN, false);
+DriveMotor RightFront(PORT3, MOTOR_11W_GREEN, true);
+DriveMotor RightRear (PORT4, MOTOR_11W_GREEN, true);</code></pre></div>
+<p>Each device needs a unique port. With the wheels raised, briefly command forward at low output. Change only the reversal setting of a motor that runs backward. Mounting and gears determine the correct setting.</p>
+<div class="table-wrap"><table><thead><tr><th>Motor setting</th><th>Cartridge</th><th>Free speed</th></tr></thead><tbody><tr><td><code>MOTOR_11W_RED</code></td><td>36:1</td><td>100 RPM</td></tr><tr><td><code>MOTOR_11W_GREEN</code></td><td>18:1</td><td>200 RPM</td></tr><tr><td><code>MOTOR_11W_BLUE</code></td><td>6:1</td><td>600 RPM</td></tr><tr><td><code>MOTOR_5_5W</code></td><td>Fixed; DriveMotor option</td><td>200 RPM</td></tr></tbody></table></div>
+<details><summary>Our previously tested four-blue-motor configuration</summary><p>Use this only for that robot; it is not a universal default. Its wheel size and gearing still need to match the hardware.</p><div class="code-block" data-file="src/robot-config.cpp · replacement definitions"><pre><code class="language-cpp">DriveMotor LeftFront (PORT15, MOTOR_11W_BLUE, true);
+DriveMotor LeftRear  (PORT18, MOTOR_11W_BLUE, true);
+DriveMotor RightFront(PORT21, MOTOR_11W_BLUE, false);
+DriveMotor RightRear (PORT8, MOTOR_11W_BLUE, false);</code></pre></div></details>
+<h2 id="geometry">Set wheel size and gearing</h2>
+<div class="code-block" data-file="src/robot-config.cpp · edit the existing constants"><pre><code class="language-cpp">constexpr double WHEEL_DIAMETER_IN = 2.75;
+constexpr double WHEEL_TURNS_PER_MOTOR_TURN = 1.0;</code></pre></div>
+<p>The ratio is <strong>wheel turns per motor output-shaft turn</strong>. For a 36-tooth driving gear and a 48-tooth wheel gear, use <code>36.0 / 48.0</code>. Never use <code>36 / 48</code>: integer division gives zero. Cartridge selection and external gearing are separate settings.</p>
+<h2 id="inertial">Configure the inertial sensor</h2>
+<p>Set its actual Smart Port in the existing <code>Inertial</code> definition. Keep the robot still at startup until calibration finishes. Right turns should increase heading.</p>
+<p><code>moveLinear</code> works without an inertial sensor. <code>moveRotate</code> and <code>moveLinearHeading</code> need one installed and calibrated. Keep the sensor declaration even when none is installed.</p>
+<h2 id="check">What should happen</h2>
+<ul class="checklist"><li>The project builds with your VEX extension.</li><li>Positive driving moves forward; negative driving moves backward.</li><li>A positive turn moves right.</li><li>The Brain reports which movement commands are ready.</li></ul>
+<details><summary>Advanced: add a third motor</summary><ol><li>Enable its declaration in <code>robot-config.h</code>.</li><li>Enable its definition in <code>robot-config.cpp</code> and choose its motor type and reversal.</li><li>Add it to its side list, such as <code>DriveSide LeftDrive = {LeftFront, LeftRear, LeftExtra};</code>.</li></ol><p>Different motor free speeds need matching physical gearing. Software cannot fix incompatible gearing.</p></details>
+<aside class="callout"><strong>Keep setup in one place.</strong><p>The configuration file stays organized as BEGINNER, ADVANCED, then BACK-END. Start at the top; leave the back-end alone.</p></aside>
