@@ -1,15 +1,10 @@
 # Publish and maintain the 5690 guide
 
-## Current delivery status
+## Source of truth
 
-The website files are prepared locally. They have NOT been uploaded, committed, or
-deployed. GitHub browser access was rejected by automatic approval review because
-the workspace was out of credits. No repository settings were changed.
-
-The supplied logo was visually reviewed but its original image bytes could not be
-retrieved. The guide references a Drive thumbnail with a text fallback. Before final
-publication, copy the supplied original to assets/team-logo.jpg, update the logo path
-in site.json, and rebuild for reliable offline/public logo display.
+Edit lesson files under content/ and release metadata in site.json. The shared
+layout, styles, and build tools keep the website consistent. The supplied team logo
+is stored locally in assets/team-logo.jpg. GitHub Actions builds the published site.
 
 ## Recommended: automatically build from source
 
