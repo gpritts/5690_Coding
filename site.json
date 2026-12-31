@@ -7,18 +7,68 @@
   "status": "Hardware testing pending",
   "package": "VEX_Beginner_Starter_2026.12.30.zip",
   "validation": "VEX_Drivetrain_Validation_2026.12.30.zip",
-  "logo": "https://drive.google.com/thumbnail?id=1MDlGYP0TRBj07zUmhPOaZxSaanwkFkgt&sz=w400",
+  "logo": "assets/team-logo.jpg",
   "logoSource": "https://drive.google.com/file/d/1MDlGYP0TRBj07zUmhPOaZxSaanwkFkgt/view",
   "pages": [
-    {"slug":"index", "title":"Start here", "group":"Get started", "description":"Download the current starter and build your first autonomous routine."},
-    {"slug":"setup", "title":"Setup", "group":"Get started", "description":"Match ports, motor directions, wheel size, and gearing to your robot."},
-    {"slug":"driver", "title":"Driver control", "group":"Learn", "description":"Choose joystick axes, driving limits, and an optional reverse toggle."},
-    {"slug":"devices", "title":"Mechanisms", "group":"Learn", "description":"Add ordinary VEX motors, pneumatics, and sensors."},
-    {"slug":"autonomous", "title":"Autonomous", "group":"Learn", "description":"Write moves, use the selector, and test your complete routine."},
-    {"slug":"tuning", "title":"Tuning", "group":"Learn", "description":"Tune P first, add damping, and fit your routine into 15 seconds."},
-    {"slug":"reference", "title":"Command reference", "group":"Look it up", "description":"Copy a command and check its parameters and sensor requirements."},
-    {"slug":"troubleshooting", "title":"Troubleshooting", "group":"Look it up", "description":"Find a symptom, check the cause, and try a specific fix."},
-    {"slug":"releases", "title":"Versions & updates", "group":"Look it up", "description":"Download the matching package and migrate your existing robot project."},
-    {"slug":"publish", "title":"Maintain this guide", "group":"For coaches", "description":"Edit one lesson, update the release settings, and publish the whole guide."}
+    {
+      "slug": "index",
+      "title": "Start here",
+      "group": "Get started",
+      "description": "Download the current starter and build your first autonomous routine."
+    },
+    {
+      "slug": "setup",
+      "title": "Setup",
+      "group": "Get started",
+      "description": "Match ports, motor directions, wheel size, and gearing to your robot."
+    },
+    {
+      "slug": "driver",
+      "title": "Driver control",
+      "group": "Learn",
+      "description": "Choose joystick axes, driving limits, and an optional reverse toggle."
+    },
+    {
+      "slug": "devices",
+      "title": "Mechanisms",
+      "group": "Learn",
+      "description": "Add ordinary VEX motors, pneumatics, and sensors."
+    },
+    {
+      "slug": "autonomous",
+      "title": "Autonomous",
+      "group": "Learn",
+      "description": "Write moves, use the selector, and test your complete routine."
+    },
+    {
+      "slug": "tuning",
+      "title": "Tuning",
+      "group": "Learn",
+      "description": "Tune P first, add damping, and fit your routine into 15 seconds."
+    },
+    {
+      "slug": "reference",
+      "title": "Command reference",
+      "group": "Look it up",
+      "description": "Copy a command and check its parameters and sensor requirements."
+    },
+    {
+      "slug": "troubleshooting",
+      "title": "Troubleshooting",
+      "group": "Look it up",
+      "description": "Find a symptom, check the cause, and try a specific fix."
+    },
+    {
+      "slug": "releases",
+      "title": "Versions & updates",
+      "group": "Look it up",
+      "description": "Download the matching package and migrate your existing robot project."
+    },
+    {
+      "slug": "publish",
+      "title": "Maintain this guide",
+      "group": "For coaches",
+      "description": "Edit one lesson, update the release settings, and publish the whole guide."
+    }
   ]
 }
