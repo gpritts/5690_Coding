@@ -83,6 +83,14 @@ def build(destination):
             section = content.split(f'<h2 id="{id_}">', 1)[1].split('<h2 ', 1)[0]
             search.append({'title':page['title']+' · '+plain(label), 'url':page['slug']+'.html#'+id_, 'text':plain(section)})
     (destination / 'assets/search-index.js').write_text('window.GUIDE_SEARCH = ' + json.dumps(search, ensure_ascii=False).replace('</', '<\\/') + ';\n')
+    # Content hashes refresh cached assets whenever styles, scripts, or lessons change.
+    for asset in ('style.css', 'site.js', 'search-index.js'):
+        asset_path = destination / 'assets' / asset
+        version = hashlib.sha256(asset_path.read_bytes()).hexdigest()[:12]
+        for page in pages:
+            page_path = destination / (page['slug'] + '.html')
+            page_path.write_text(page_path.read_text().replace(
+                'assets/' + asset + '"', 'assets/' + asset + '?v=' + version + '"'))
     (destination / '.nojekyll').touch()
     print(f'Built {len(pages)} pages in {destination}; search and download aliases updated.')
 
