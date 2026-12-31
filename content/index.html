@@ -1,0 +1,16 @@
+<!-- Edit this lesson here. Navigation, dates, and downloads come from site.json. -->
+<div class="hero-actions"><a class="button primary" href="setup.html">Start here <span aria-hidden="true">→</span></a><a class="button" href="downloads/@@PACKAGE@@" download>Download starter project</a></div>
+<p class="release-note">C++ for VEX V5 · Version @@VERSION@@ · <a href="releases.html">What changed?</a></p>
+<h2 id="first-steps">From setup to your first routine</h2>
+<div class="cards"><a class="card" href="setup.html"><span class="step">01</span><h3>Configure</h3><p>Match your motors, wheels, and gearing.</p></a><a class="card" href="driver.html"><span class="step">02</span><h3>Drive</h3><p>Check directions and choose your controls.</p></a><a class="card" href="autonomous.html"><span class="step">03</span><h3>Program</h3><p>Add moves and select your routine.</p></a><a class="card" href="tuning.html"><span class="step">04</span><h3>Tune & test</h3><p>Improve stopping and check the full 15 seconds.</p></a></div>
+<h2 id="first-commands">Your first three commands</h2>
+<p>Place these lines inside a routine in <code>src/autons.cpp</code>.</p>
+<div class="code-block" data-file="src/autons.cpp · insert inside a routine"><pre><code class="language-cpp">drivetrain.moveLinear(12.0, 50.0, 4000);  // Forward 12 inches.
+drivetrain.moveRotate(90.0, 25.0, 4000);  // Right 90 degrees.
+drivetrain.moveLinear(-12.0, 50.0, 4000); // Backward 12 inches.</code></pre></div>
+<p>Every move needs three values: <strong>distance or angle, voltage cap, timeout</strong>. Each line waits for its move to finish, then the next line runs—even if the move times out.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul><li>A V5 robot and the VEX extension for VS Code.</li><li>Your actual motor ports, directions, wheel diameter, and gearing.</li><li>A calibrated inertial sensor for turns. Straight encoder moves work without it.</li></ul>
+<aside class="callout"><strong>New to this version?</strong><p>Driving now uses <code>drivetrain.moveLinear(...)</code> and <code>drivetrain.moveRotate(...)</code>. Mechanisms use ordinary VEX motors. <a href="releases.html#updating">Follow the update checklist.</a></p></aside>
+<h2 id="testing-status">Know what has been tested</h2>
+<p>The control code passed 107 local test-double assertions. Actual VEX SDK builds and physical robot verification remain pending for this release. The supplied gains are starting values, not a promise of accuracy. <a href="releases.html#verification">Read the testing details.</a></p>

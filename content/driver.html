@@ -1,0 +1,20 @@
+<div class="lesson-goal"><strong>What you’ll do</strong><p>Choose comfortable driving controls.</p><strong>Files to edit</strong><p><code>src/robot-config.cpp</code> for settings; <code>src/main.cpp</code> for mechanism buttons.</p></div>
+<h2 id="joysticks">Choose the joystick axes</h2>
+<p>The defaults are left-stick forward/back and right-stick turning. Keep <code>const</code> and <code>&amp;</code> in these definitions.</p>
+<div class="code-block" data-file="src/robot-config.cpp · existing settings"><pre><code class="language-cpp">const controller::axis&amp; DRIVER_LINEAR_AXIS = Controller1.Axis3;
+const controller::axis&amp; DRIVER_TURN_AXIS = Controller1.Axis1;</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Axis</th><th>Stick movement</th></tr></thead><tbody><tr><td>Axis1</td><td>Right stick, left/right</td></tr><tr><td>Axis2</td><td>Right stick, up/down</td></tr><tr><td>Axis3</td><td>Left stick, up/down</td></tr><tr><td>Axis4</td><td>Left stick, left/right</td></tr></tbody></table></div>
+<h2 id="limits">Set independent driving limits</h2>
+<div class="code-block" data-file="src/robot-config.cpp · existing settings"><pre><code class="language-cpp">constexpr double DRIVER_LINEAR_MAX_PCT = 80.0;
+constexpr double DRIVER_TURN_MAX_PCT = 50.0;</code></pre></div>
+<p>Full stick reaches the selected limit. Smaller movements scale proportionally after the deadband. Lowering the turning limit makes steering gentler without lowering the forward limit. These driver settings do not replace autonomous command voltage caps.</p>
+<h2 id="reverse">Optional reverse driving</h2>
+<p>Disabled by default. If enabled, one press toggles the driving direction once. Select an unused button beside the enable setting.</p>
+<div class="code-block" data-file="src/robot-config.cpp · existing settings"><pre><code class="language-cpp">constexpr bool ENABLE_REVERSE_DRIVING = false;
+const controller::button&amp; REVERSE_DRIVE_BUTTON = Controller1.ButtonDown;</code></pre></div>
+<h2 id="loop">Keep the driver loop responsive</h2>
+<p>The template calls <code>drivetrain.driverControl();</code> every loop. Put mechanism button checks below it and keep the existing <code>wait(20, msec);</code>.</p>
+<p>Do not put long waits or sensor-waiting loops in driver control: the joysticks cannot update while that code is blocked. Use a small function that checks once and returns.</p>
+<h2 id="check">What should happen</h2>
+<ul class="checklist"><li>The robot stops when the joysticks return to center.</li><li>Half-stick inputs feel gentler than full-stick inputs.</li><li>Reversal toggles once per press, if enabled.</li><li>Mechanism controls keep responding while you drive.</li></ul>
+<p><a href="devices.html">Next: add motor and pneumatic buttons.</a></p>
