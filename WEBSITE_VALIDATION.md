@@ -51,7 +51,25 @@ all lesson sources, shared layout, assets, build tools, and versioned packages.
 
 GitHub Actions builds and checks pull requests. Only a successful main build can deploy.
 See the repository Actions runs for the exact checked commit and deployment result.
-Live-browser checks are recorded after publication.
+Published to https://gpritts.github.io/5690_Coding/ after PR #1 merged.
+GitHub Actions run 52879942556 succeeded for commit ed41bd8, including build,
+link/package checks, and deployment. The repository logo adds ten links to the
+original local count: 289 checked links across ten pages.
+
+Live Chrome verification:
+- Desktop homepage styling and team logo visually checked.
+- All ten lesson pages load at a 390px viewport without page-wide horizontal overflow.
+- Mobile navigation opens and the Tuning link navigates correctly.
+- Search for "stops short" returns the relevant troubleshooting and tuning sections.
+- Copy button reports success; clipboard contains the exact three starter commands.
+- Live page console reported no errors during the final check.
+- A returning-browser asset cache mismatch was found and fixed. The builder now
+  appends content hashes to CSS, JavaScript, and search URLs. A local regression
+  check verified stable hashes for identical builds and changed URLs after CSS edits.
+- Versioned download links and archive integrity passed build checks. The browser
+  download button was clicked, but automated confirmation of the saved file timed
+  out; a completed end-to-end browser download is not claimed.
+- Print CSS was reviewed statically; print-preview interaction was not verified.
 
 ## Verification limits
 
@@ -60,5 +78,4 @@ refresh. The separate validation kit records the original 107 local test-double
 assertions. These are not an accuracy guarantee.
 
 The original local Chromium executable was unavailable, so local checks above were
-static/build checks. Browser interaction, mobile layout, and live downloads require
-testing on the deployed website; they are not implied by the build results.
+static/build checks. Live browser checks are listed above separately from the original static checks.
