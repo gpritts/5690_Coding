@@ -12,8 +12,8 @@ python3 tools/check.py _site</code></pre></div>
 <p>The previously inspected repository published from <strong>main / root</strong>. To use automatic source builds, upload this package’s contents, including <code>.github/workflows/pages.yml</code>, then set <strong>Settings → Pages → Source → GitHub Actions</strong>. The workflow can also be run manually from Actions.</p>
 <p>If keeping branch/root hosting, build locally with <code>--output .</code> and upload the generated HTML, assets, and downloads together. Uploading only source lesson fragments will not refresh that deployment mode.</p>
 <h2 id="logo">Team logo</h2>
-<p>The guide references the supplied <a href="@@LOGOSOURCE@@">Trobotics logo</a>. The original image could not be downloaded into this build, so <code>site.json</code> currently uses a Drive thumbnail URL. Its display depends on Drive access; the header falls back to “5690” if it fails.</p>
-<p>For reliable offline and public use, save the original as <code>assets/team-logo.jpg</code> and change <code>logo</code> in <code>site.json</code> to that path, then rebuild. Preserve the logo’s proportions and white background. Do not substitute the school crest.</p>
+<p>The supplied Trobotics logo is stored in <code>assets/team-logo.jpg</code> and used on every page. It loads from this website, including offline copies, without depending on Google Drive.</p>
+<p>To replace it, upload a new image at the same path or update <code>logo</code> in <code>site.json</code>. Keep its proportions and white background. <a href="@@LOGOSOURCE@@">Original team-logo source.</a></p>
 <h2 id="checks">What the checks cover</h2>
 <p>The local checker verifies links and anchors, unique IDs, image labels, current download hashes, generated navigation, and code examples using current drivetrain calls. Search is generated from lesson content so it cannot retain old snippets after a build.</p>
 <p>Before a release, also check phone navigation, keyboard focus, search results, copied code, printed lessons, and the actual downloadable project. An automated website check does not verify robot accuracy.</p>
